@@ -81,6 +81,13 @@
                     remove_filter('the_content', 'author_theme_chapter_paragraphs', PHP_INT_MAX);
                     ?>
                 </div>
+                <?php $tip_url = $protected ? '' : author_theme_tip_url(); ?>
+                <?php if ($tip_url) : ?>
+                    <aside class="chapter-support" aria-label="<?php esc_attr_e('Support the author', 'author-theme'); ?>">
+                        <p><?php esc_html_e('Enjoying the story? You can leave me a tip to support my writing.', 'author-theme'); ?></p>
+                        <a class="books-button" href="<?php echo esc_url($tip_url); ?>"><?php esc_html_e('Support the author', 'author-theme'); ?></a>
+                    </aside>
+                <?php endif; ?>
                 <?php if ($chapters) : ?>
                     <nav class="chapter-pagination" aria-label="<?php esc_attr_e('Chapter navigation', 'author-theme'); ?>">
                         <?php if ($previous) : ?>

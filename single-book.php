@@ -15,6 +15,7 @@
         }
     }
     $banner = $locked ? 0 : (absint($meta['banner_image_id'] ?? 0) ?: absint(get_theme_mod('author_books_banner')) ?: absint(get_theme_mod('author_home_hero_image')));
+    $checkout_url = $locked ? '' : author_theme_ebook_url($book_id);
     $chapters = $locked ? [] : author_theme_book_chapters($book_id);
     $world = $locked ? [] : author_theme_book_world($book_id, $chapters);
     $wattpad = $locked ? '' : esc_url(get_post_meta($book_id, '_author_wattpad_url', true));
@@ -56,10 +57,15 @@
                         <?php if (has_excerpt()) : ?><p class="book-detail-pitch"><?php echo esc_html(wp_strip_all_tags(get_the_excerpt())); ?></p><?php endif; ?>
                     <?php endif; ?>
                     <?php the_content(); ?>
-                    <?php if ($chapters) : ?>
+                    <?php if ($chapters || $checkout_url) : ?>
                         <div class="books-actions">
-                            <a class="books-button books-button-primary" href="<?php echo esc_url(get_permalink($chapters[0])); ?>"><?php esc_html_e('Start Reading', 'author-theme'); ?> →</a>
-                            <a class="books-button" href="#chapters"><?php esc_html_e('Chapter List', 'author-theme'); ?></a>
+                            <?php if ($chapters) : ?>
+                                <a class="books-button books-button-primary" href="<?php echo esc_url(get_permalink($chapters[0])); ?>"><?php esc_html_e('Start Reading', 'author-theme'); ?> →</a>
+                                <a class="books-button" href="#chapters"><?php esc_html_e('Chapter List', 'author-theme'); ?></a>
+                            <?php endif; ?>
+                            <?php if ($checkout_url) : ?>
+                                <a class="books-button" href="<?php echo esc_url($checkout_url); ?>"><?php esc_html_e('Buy the ebook', 'author-theme'); ?></a>
+                            <?php endif; ?>
                         </div>
                     <?php endif; ?>
                     <?php if (!$locked && ($details || $wattpad)) : ?>
@@ -104,7 +110,7 @@
                                     <li><a href="<?php echo esc_url(get_permalink($chapter)); ?>"><?php echo esc_html(get_the_title($chapter)); ?> <span aria-hidden="true">›</span></a></li>
                                 <?php endforeach; ?>
                             </ol>
-                            <a href="#chapters"><?php esc_html_e('View Full Chapter List', 'author-theme'); ?> →</a>
+                                <a href="#chapters"><?php esc_html_e('View Full Chapter List', 'author-theme'); ?> →</a>
                         </section>
                     <?php endif; ?>
                 </div>

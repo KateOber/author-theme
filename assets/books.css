@@ -146,3 +146,31 @@ main.books-archive {
 }
 .books-project-novel h3 { margin-top: 0; text-wrap: balance; }
 .books-project-novel .books-progress { width: min(100%, 16rem); }
+
+.author-shop-inner { padding-top: 1.5rem; }
+.author-shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 16rem));
+    justify-content: center;
+    gap: 1.5rem;
+}
+.author-shop-item { text-align: center; }
+.author-shop-cover {
+    display: block;
+    width: min(100%, 11rem);
+    height: auto;
+    margin-inline: auto;
+    border-radius: .2rem;
+    box-shadow: .2rem .35rem 1rem #65443038;
+}
+.author-shop-item .books-button { margin-top: .5rem; }
+.author-shop-support {
+    max-width: 32rem;
+    margin: 2.5rem auto 0;
+    padding: 1.25rem;
+    border: 1px solid var(--books-rule);
+    border-radius: .35rem;
+    background: #fff5e9;
+    text-align: center;
+}
+.author-shop-support h2 { margin: 0; font-style: italic; font-weight: 500; }

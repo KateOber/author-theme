@@ -23,7 +23,11 @@
                 <ul class="site-menu">
                     <li><a href="<?php echo esc_url(home_url('/')); ?>"<?php if (is_front_page()) : ?> aria-current="page"<?php endif; ?>><?php esc_html_e('Home', 'author-theme'); ?></a></li>
                     <li><a href="<?php echo esc_url(get_post_type_archive_link('book')); ?>"<?php if (is_post_type_archive('book')) : ?> aria-current="page"<?php endif; ?>><?php esc_html_e('Books', 'author-theme'); ?></a></li>
-                    <?php wp_list_pages(['title_li' => '', 'depth' => 1, 'exclude' => (string) (int) get_option('page_on_front')]); ?>
+                    <?php
+                    $shop_page = get_page_by_path('shop');
+                    $excluded_pages = [(int) get_option('page_on_front'), $shop_page ? $shop_page->ID : 0];
+                    wp_list_pages(['title_li' => '', 'depth' => 1, 'exclude' => implode(',', array_filter($excluded_pages))]);
+                    ?>
                 </ul>
             <?php endif; ?>
         </nav>

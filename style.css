@@ -183,3 +183,11 @@ img { max-width: 100%; height: auto; }
 .author-social-wattpad .author-social-icon { color: #c84c14; }
 .author-social-instagram .author-social-icon { color: #923b71; }
 .author-social-goodreads .author-social-icon { color: #69462d; }
+
+.site-footer-shop {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .45rem 1.2rem;
+    margin-block: .65rem;
+}

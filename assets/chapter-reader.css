@@ -227,3 +227,17 @@ body.single-chapter {
         content: '+';
     }
 }
+
+.chapter-support {
+    --books-teal: var(--reader-teal);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .65rem 1rem;
+    margin-top: 1.75rem;
+    padding: 1rem;
+    border: 1px solid var(--reader-rule);
+    border-radius: .35rem;
+}
+.chapter-support p { flex: 1 1 15rem; margin: 0; }
