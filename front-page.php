@@ -88,7 +88,7 @@ $blog_page = (int) get_option('page_for_posts');
         <?php if ($links) : ?>
             <nav class="author-home-discover" aria-label="<?php esc_attr_e('Explore the site', 'author-theme'); ?>">
                 <?php foreach ($links as $label => $url) : ?>
-                    <a href="<?php echo esc_url($url); ?>"><?php echo esc_html($label); ?> <span aria-hidden="true">↗</span></a>
+                    <a class="author-home-button is-outline" href="<?php echo esc_url($url); ?>"><?php echo esc_html($label); ?> <span aria-hidden="true">→</span></a>
                 <?php endforeach; ?>
             </nav>
         <?php endif; ?>

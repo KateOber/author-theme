@@ -104,7 +104,22 @@ body.home {
 .author-home-recent time, .author-home-posts time { display: block; font-size: .83rem; }
 .author-home-discover, .author-home-social ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 1.4rem; }
 .author-home-discover { padding-block: 1.2rem; border-block: 1px solid var(--home-rule); }
-.author-home-discover a { padding: .2rem .6rem; font-size: clamp(1rem, 2vw, 1.3rem); }
+.author-home-discover .author-home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 2.75rem;
+    padding: .55rem 1.25rem;
+    background: #fff6e9;
+    font-size: 1rem;
+    text-align: center;
+}
+.author-home-discover .author-home-button:is(:hover, :focus-visible) {
+    background: var(--home-teal);
+    color: #fff;
+    text-decoration: none;
+}
 .author-home-about { display: grid; gap: clamp(1.4rem, 4vw, 3rem); align-items: center; }
 .author-home-about-art, .author-home-post-image {
     display: block;
