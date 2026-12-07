@@ -68,12 +68,16 @@ add_action('template_redirect', function () {
 }, 1);
 
 function author_theme_book_chapters($book_id) {
+    $meta_query = [['key' => 'book_id', 'value' => $book_id]];
+    if (author_theme_book_is_external($book_id)) {
+        $meta_query[] = ['key' => '_author_preview_chapter', 'value' => '1'];
+    }
     return get_posts([
         'post_type' => 'chapter',
         'post_status' => 'publish',
         'numberposts' => -1,
         'meta_key' => 'chapter_number',
-        'meta_query' => [['key' => 'book_id', 'value' => $book_id]],
+        'meta_query' => $meta_query,
         'orderby' => ['meta_value_num' => 'ASC', 'ID' => 'ASC'],
     ]);
 }
