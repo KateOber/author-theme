@@ -43,14 +43,11 @@ $blog_page = (int) get_option('page_for_posts');
         <?php if ($featured) : ?>
             <?php
             $book_url = get_permalink($featured);
-            $chapters = get_posts([
-                'post_type' => 'chapter',
-                'post_status' => 'publish',
-                'has_password' => false,
-                'posts_per_page' => 3,
-                'meta_query' => [['key' => 'book_id', 'value' => $featured->ID]],
-                'orderby' => ['date' => 'DESC', 'ID' => 'DESC'],
-            ]);
+            $external = author_theme_book_is_external($featured->ID);
+            $purchase_url = author_theme_ebook_url($featured->ID);
+            $chapters = array_values(array_filter(author_theme_book_chapters($featured->ID), static function ($chapter) { return !$chapter->post_password; }));
+            usort($chapters, static function ($a, $b) { return strcmp($b->post_date, $a->post_date) ?: ($b->ID <=> $a->ID); });
+            $chapters = array_slice($chapters, 0, 3);
             ?>
             <section class="author-home-feature<?php echo has_post_thumbnail($featured) ? ' has-cover' : ''; ?><?php echo $chapters ? ' has-chapters' : ''; ?>" aria-labelledby="author-home-book">
                 <?php if (has_post_thumbnail($featured)) : ?>
@@ -64,13 +61,14 @@ $blog_page = (int) get_option('page_for_posts');
                     <?php $summary = author_theme_home_summary($featured, 55); ?>
                     <?php if ($summary) : ?><p><?php echo esc_html($summary); ?></p><?php endif; ?>
                     <div class="author-home-actions">
-                        <a class="author-home-button" href="<?php echo esc_url($book_url); ?>"><?php esc_html_e('Read the Novel', 'author-theme'); ?> →</a>
-                        <?php if ($chapters) : ?><a class="author-home-button is-outline" href="<?php echo esc_url($book_url . '#chapters'); ?>"><?php esc_html_e('Chapter List', 'author-theme'); ?></a><?php endif; ?>
+                        <a class="author-home-button" href="<?php echo esc_url($book_url); ?>"><?php echo esc_html($external ? __('View Book / Preview', 'author-theme') : ($chapters ? __('Read the Novel', 'author-theme') : __('View Book', 'author-theme'))); ?> →</a>
+                        <?php if ($external && $purchase_url) : ?><a class="author-home-button is-outline" href="<?php echo esc_url($purchase_url); ?>"><?php esc_html_e('Buy the Book', 'author-theme'); ?></a><?php endif; ?>
+                        <?php if ($chapters) : ?><a class="author-home-button is-outline" href="<?php echo esc_url($book_url . '#chapters'); ?>"><?php echo esc_html($external ? __('Preview Chapters', 'author-theme') : __('Chapter List', 'author-theme')); ?></a><?php endif; ?>
                     </div>
                 </div>
                 <?php if ($chapters) : ?>
                     <section class="author-home-recent" aria-labelledby="author-home-recent-title">
-                        <h3 id="author-home-recent-title"><?php esc_html_e('Recent Chapters', 'author-theme'); ?></h3>
+                        <h3 id="author-home-recent-title"><?php echo esc_html($external ? __('Preview Chapters', 'author-theme') : __('Recent Chapters', 'author-theme')); ?></h3>
                         <ul>
                             <?php foreach ($chapters as $chapter) : ?>
                                 <li>
@@ -79,7 +77,7 @@ $blog_page = (int) get_option('page_for_posts');
                                 </li>
                             <?php endforeach; ?>
                         </ul>
-                        <a href="<?php echo esc_url($book_url . '#chapters'); ?>"><?php esc_html_e('All Chapters', 'author-theme'); ?> →</a>
+                        <a href="<?php echo esc_url($book_url . '#chapters'); ?>"><?php echo esc_html($external ? __('All Previews', 'author-theme') : __('All Chapters', 'author-theme')); ?> →</a>
                     </section>
                 <?php endif; ?>
             </section>
