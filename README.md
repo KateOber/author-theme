@@ -30,3 +30,15 @@ Push to `main` to deploy automatically, or select **Actions → Deploy Author Th
 Authorize the deployment key's public half for the hosting user. The workflow checks PHP syntax and syncs tracked theme files into the `author-theme` subdirectory. It leaves existing remote files in place when a file is removed from Git. On the first deploy, activate the theme in WordPress. Later pushes update the files of the active theme.
 
 The optional **Deploy Author Theme** VS Code task can sync directly over SSH when working outside GitHub Actions.
+
+## Appearance
+
+Open **Appearance → Customize → Author Theme Appearance**. Choose a neutral or warm base palette, override individual colors, enable a banner gradient, or optionally enable the original torn-paper panels. The default is neutral with a solid banner, including on existing installations until a palette is selected. Existing banner artwork is retained. Check text contrast after choosing custom colors.
+
+## Reading availability
+
+In the Book editor, choose **Reading Availability → Read online** (default) or **Preview only — buy elsewhere**. Set a retailer or checkout URL in **Ebook Shop**. Before switching to preview-only, mark the intended sample chapters in each chapter's **Public Preview** box. Other published chapters become private using WordPress visibility; they are not deleted. Switching back restores chapters automatically made private by the setting; drafts and independently private chapters are unchanged. Keep the book body as a synopsis and only put public samples in preview chapters. Clear any page/CDN cache after changing availability. Previously downloaded or cached copies cannot be recalled. Check retailer exclusivity and sample rules independently.
+
+## Paragraph discussions
+
+Chapters default to allowing comments, but existing chapters respect their saved Discussion setting. If a chapter has no discussion controls, check **Chapters → Edit chapter → Discussion → Allow comments**. Use actual paragraph blocks rather than manual line breaks. Desktop readers open a right-hand discussion drawer; touch readers can tap a paragraph or its side-rail control to open a sliding discussion, full-screen on narrow screens. The theme uses the native WordPress comment form, moderation, accounts, and threaded replies; a failed discussion request offers a regular page fallback. Existing paragraph numbers and comment metadata are unchanged. Editing paragraph boundaries/order can still shift associations; do not merge or reorder commented paragraphs without reviewing their threads.
