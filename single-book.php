@@ -16,13 +16,14 @@
     }
     $banner = $locked ? 0 : (absint($meta['banner_image_id'] ?? 0) ?: absint(get_theme_mod('author_books_banner')) ?: absint(get_theme_mod('author_home_hero_image')));
     $checkout_url = $locked ? '' : author_theme_ebook_url($book_id);
+    $external = !$locked && author_theme_book_is_external($book_id);
     $chapters = $locked ? [] : author_theme_book_chapters($book_id);
     $world = $locked ? [] : author_theme_book_world($book_id, $chapters);
     $wattpad = $locked ? '' : esc_url(get_post_meta($book_id, '_author_wattpad_url', true));
     $discussion = $locked ? '' : esc_url(get_post_meta($book_id, '_author_discussion_url', true));
     $has_extras = !empty($world['artwork']) || !empty($world['playlists']) || $discussion;
     $section_links = array_filter([
-        'chapters' => $chapters ? __('Chapters', 'author-theme') : '',
+        'chapters' => $chapters ? ($external ? __('Preview Chapters', 'author-theme') : __('Chapters', 'author-theme')) : '',
         'characters' => !empty($world['characters']) ? __('Characters', 'author-theme') : '',
         'world' => !empty($world['world']) ? __('World', 'author-theme') : '',
         'extras' => $has_extras ? __('Extras', 'author-theme') : '',
@@ -57,14 +58,15 @@
                         <?php if (has_excerpt()) : ?><p class="book-detail-pitch"><?php echo esc_html(wp_strip_all_tags(get_the_excerpt())); ?></p><?php endif; ?>
                     <?php endif; ?>
                     <?php the_content(); ?>
+                    <?php if (!$locked && author_theme_book_availability_label($book_id)) : ?><p class="author-book-availability"><?php echo esc_html(author_theme_book_availability_label($book_id)); ?></p><?php endif; ?>
                     <?php if ($chapters || $checkout_url) : ?>
                         <div class="books-actions">
                             <?php if ($chapters) : ?>
-                                <a class="books-button books-button-primary" href="<?php echo esc_url(get_permalink($chapters[0])); ?>"><?php esc_html_e('Start Reading', 'author-theme'); ?> →</a>
-                                <a class="books-button" href="#chapters"><?php esc_html_e('Chapter List', 'author-theme'); ?></a>
+                                <a class="books-button books-button-primary" href="<?php echo esc_url(get_permalink($chapters[0])); ?>"><?php echo esc_html($external ? __('Read a Preview', 'author-theme') : __('Start Reading', 'author-theme')); ?> →</a>
+                                <a class="books-button" href="#chapters"><?php echo esc_html($external ? __('Preview Chapters', 'author-theme') : __('Chapter List', 'author-theme')); ?></a>
                             <?php endif; ?>
                             <?php if ($checkout_url) : ?>
-                                <a class="books-button" href="<?php echo esc_url($checkout_url); ?>"><?php esc_html_e('Buy the ebook', 'author-theme'); ?></a>
+                                <a class="books-button<?php echo $external ? ' books-button-primary' : ''; ?>" href="<?php echo esc_url($checkout_url); ?>"><?php echo esc_html($external ? __('Buy the Book', 'author-theme') : __('Buy the ebook', 'author-theme')); ?></a>
                             <?php endif; ?>
                         </div>
                     <?php endif; ?>
@@ -110,7 +112,7 @@
                                     <li><a href="<?php echo esc_url(get_permalink($chapter)); ?>"><?php echo esc_html(get_the_title($chapter)); ?> <span aria-hidden="true">›</span></a></li>
                                 <?php endforeach; ?>
                             </ol>
-                                <a href="#chapters"><?php esc_html_e('View Full Chapter List', 'author-theme'); ?> →</a>
+                                <a href="#chapters"><?php echo esc_html($external ? __('View All Preview Chapters', 'author-theme') : __('View Full Chapter List', 'author-theme')); ?> →</a>
                         </section>
                     <?php endif; ?>
                 </div>
@@ -137,7 +139,7 @@
 
             <?php if ($chapters) : ?>
                 <section class="book-detail-panel book-detail-full-list" aria-labelledby="chapters">
-                    <h2 id="chapters" class="books-rule"><?php esc_html_e('Chapters', 'author-theme'); ?></h2>
+                    <h2 id="chapters" class="books-rule"><?php echo esc_html($external ? __('Preview Chapters', 'author-theme') : __('Chapters', 'author-theme')); ?></h2>
                     <ol class="book-detail-chapters">
                         <?php foreach ($chapters as $chapter) : ?>
                             <li><a href="<?php echo esc_url(get_permalink($chapter)); ?>"><?php echo esc_html(get_the_title($chapter)); ?> <span aria-hidden="true">›</span></a></li>
