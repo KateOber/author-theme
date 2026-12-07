@@ -1,5 +1,7 @@
 <?php
 require_once get_theme_file_path('inc/publications.php');
+require_once get_theme_file_path('inc/appearance.php');
+require_once get_theme_file_path('inc/book-availability.php');
 require_once get_theme_file_path('inc/homepage.php');
 require_once get_theme_file_path('inc/about.php');
 require_once get_theme_file_path('inc/books-archive.php');
@@ -34,7 +36,7 @@ add_action('wp_enqueue_scripts', function () {
     $discussion_page = is_page('discussion') || is_page_template('page-discussion.php');
     $blog_page = (is_home() && !is_front_page()) || is_category();
     $gallery_page = is_page() && !is_front_page() && (is_page('gallery') || 'artwork' === author_theme_world_collection_type());
-    if (is_post_type_archive(['book', 'short_story']) || is_singular('book') || $discussion_page || $blog_page || $gallery_page || is_page('shop') || (is_singular('chapter') && author_theme_tip_url())) {
+    if (is_post_type_archive(['book', 'short_story']) || is_singular('book') || $discussion_page || $blog_page || $gallery_page || is_page('shop') || is_singular('chapter')) {
         $books_css = 'assets/books.css';
         wp_enqueue_style('author-theme-books', get_theme_file_uri($books_css), ['author-theme'], (string) filemtime(get_theme_file_path($books_css)));
     }
