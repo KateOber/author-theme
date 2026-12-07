@@ -61,3 +61,16 @@ add_filter('comment_post_redirect', function ($location, $comment) {
     $query['paragraph'] = $paragraph;
     return add_query_arg($query, get_permalink($comment->comment_post_ID)) . '#comment-' . $comment->comment_ID;
 }, 10, 2);
+
+    
+// Chapters normally invite discussion. An explicitly closed chapter stays closed.
+add_filter('get_default_comment_status', function ($status, $post_type, $comment_type) {
+    return 'chapter' === $post_type && 'comment' === $comment_type ? 'open' : $status;
+}, 10, 3);
+
+// A paragraph-specific response must not be cached as a whole-chapter response.
+add_action('template_redirect', function () {
+    if (is_singular('chapter') && author_theme_chapter_thread($_GET['paragraph'] ?? '')) {
+        nocache_headers();
+    }
+});
