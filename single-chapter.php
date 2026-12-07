@@ -12,6 +12,8 @@
         $next = false === $position ? null : ($chapters[$position + 1] ?? null);
         $book_url = $book ? get_permalink($book) : '';
         $book_title = $book ? get_the_title($book) : '';
+        $external = $book && author_theme_book_is_external($book->ID);
+        $purchase_url = $external && !post_password_required($book) ? author_theme_ebook_url($book->ID) : '';
         $chapter_number = get_post_meta($chapter_id, 'chapter_number', true);
         $title = get_the_title();
         $number_heading = '' !== $chapter_number && (int) $chapter_number > 0
@@ -81,7 +83,10 @@
                     remove_filter('the_content', 'author_theme_chapter_paragraphs', PHP_INT_MAX);
                     ?>
                 </div>
-                <?php $tip_url = $protected ? '' : author_theme_tip_url(); ?>
+                <?php if (!$protected && $external && !$next && $purchase_url) : ?>
+                    <aside class="chapter-support"><p><?php esc_html_e('End of the preview. Continue reading in the full book.', 'author-theme'); ?></p><a class="books-button books-button-primary" href="<?php echo esc_url($purchase_url); ?>"><?php esc_html_e('Buy the Book', 'author-theme'); ?></a></aside>
+                <?php endif; ?>
+                <?php $tip_url = $protected || $external ? '' : author_theme_tip_url(); ?>
                 <?php if ($tip_url) : ?>
                     <aside class="chapter-support" aria-label="<?php esc_attr_e('Support the author', 'author-theme'); ?>">
                         <p><?php esc_html_e('Enjoying the story? You can leave me a tip to support my writing.', 'author-theme'); ?></p>
@@ -96,7 +101,7 @@
                                 <span><?php echo esc_html(get_the_title($previous)); ?></span>
                             </a>
                         <?php endif; ?>
-                        <a class="chapter-list-link" href="<?php echo esc_url($book_url . '#chapters'); ?>"><span aria-hidden="true">☷</span><?php esc_html_e('Chapters', 'author-theme'); ?></a>
+                        <a class="chapter-list-link" href="<?php echo esc_url($book_url . '#chapters'); ?>"><span aria-hidden="true">☷</span><?php echo esc_html($external ? __('Previews', 'author-theme') : __('Chapters', 'author-theme')); ?></a>
                         <?php if ($next) : ?>
                             <a class="chapter-next" rel="next" href="<?php echo esc_url(get_permalink($next)); ?>">
                                 <span><?php esc_html_e('Next', 'author-theme'); ?> →</span>
