@@ -10,7 +10,7 @@
 .discussion-layout .books-rule::before { display: none; }
 .discussion-boards, .discussion-topic-list { padding: 0; list-style: none; }
 .discussion-boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: .65rem; }
-.discussion-boards li, .discussion-note { border: 1px solid #e7cdb6; border-radius: .4rem; background: #f8e8d8; box-shadow: 0 .2rem .55rem #65443017; }
+.discussion-boards li, .discussion-note { border: 1px solid var(--author-border); border-radius: .4rem; background: var(--author-muted); box-shadow: 0 .2rem .55rem rgba(var(--author-shadow-rgb), 0.090); }
 .discussion-boards a { display: block; height: 100%; padding: .8rem; color: inherit; text-align: center; text-decoration: none; }
 .discussion-boards a:hover strong, .discussion-topic-list a:hover { text-decoration: underline; }
 .discussion-boards img { width: 100%; aspect-ratio: 1.5; object-fit: cover; border-radius: .25rem; }
