@@ -35,11 +35,11 @@ add_action('add_meta_boxes_book', function () {
         wp_nonce_field('author_save_ebook_shop', 'author_ebook_shop_nonce');
         ?>
         <p>
-            <label for="author-ebook-checkout"><?php esc_html_e('Ebook checkout URL', 'author-theme'); ?></label>
+            <label for="author-ebook-checkout"><?php esc_html_e('Retailer / ebook checkout URL', 'author-theme'); ?></label>
             <input class="widefat" type="url" id="author-ebook-checkout" name="author_ebook_checkout_url"
                 value="<?php echo esc_attr(author_theme_ebook_url($post->ID)); ?>">
         </p>
-        <p class="description"><?php esc_html_e('Use one hosted product that includes both EPUB and PDF.', 'author-theme'); ?></p>
+        <p class="description"><?php esc_html_e('Link to a retailer, publisher, or hosted ebook checkout.', 'author-theme'); ?></p>
         <p>
             <label for="author-ebook-price"><?php esc_html_e('Price display (optional)', 'author-theme'); ?></label>
             <input class="widefat" type="text" id="author-ebook-price" name="author_ebook_price"
