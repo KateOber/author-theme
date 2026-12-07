@@ -26,10 +26,10 @@
 .book-world-card {
     height: 100%;
     padding: .9rem;
-    background: #fff6eb;
-    border: 1px solid #e9d3bc;
+    background: var(--author-surface);
+    border: 1px solid var(--author-border);
     border-radius: .35rem;
-    box-shadow: 0 .2rem .55rem #65443017;
+    box-shadow: 0 .2rem .55rem rgba(var(--author-shadow-rgb), 0.090);
     overflow-wrap: anywhere;
 }
 .book-world-card img {
