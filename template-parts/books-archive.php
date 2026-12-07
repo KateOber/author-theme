@@ -50,6 +50,8 @@ foreach ($books as $book) {
             <?php
             $book_url = get_permalink($featured);
             $chapters = author_theme_book_chapters($featured->ID);
+            $external = author_theme_book_is_external($featured->ID);
+            $purchase_url = author_theme_ebook_url($featured->ID);
             $metadata = array_filter([
                 __('Setting', 'author-theme') => get_post_meta($featured->ID, 'setting', true),
                 __('Genre', 'author-theme') => get_post_meta($featured->ID, 'genre', true),
@@ -72,8 +74,9 @@ foreach ($books as $book) {
                     <?php if ($series) : ?><p><?php echo esc_html($series); ?></p><?php endif; ?>
                     <p><?php echo esc_html(author_theme_home_summary($featured, 70)); ?></p>
                     <div class="books-actions">
-                        <a class="books-button books-button-primary" href="<?php echo esc_url($chapters ? get_permalink($chapters[0]) : $book_url); ?>"><?php echo esc_html($chapters ? __('Read Chapters', 'author-theme') : __('View Book', 'author-theme')); ?> →</a>
-                        <?php if ($chapters) : ?><a class="books-button" href="<?php echo esc_url($book_url . '#chapters'); ?>"><?php esc_html_e('Chapter List', 'author-theme'); ?></a><?php endif; ?>
+                        <a class="books-button books-button-primary" href="<?php echo esc_url($chapters ? get_permalink($chapters[0]) : $book_url); ?>"><?php echo esc_html($chapters ? ($external ? __('Read a Preview', 'author-theme') : __('Read Chapters', 'author-theme')) : __('View Book', 'author-theme')); ?> →</a>
+                        <?php if ($external && $purchase_url) : ?><a class="books-button books-button-primary" href="<?php echo esc_url($purchase_url); ?>"><?php esc_html_e('Buy the Book', 'author-theme'); ?></a><?php endif; ?>
+                        <?php if ($chapters) : ?><a class="books-button" href="<?php echo esc_url($book_url . '#chapters'); ?>"><?php echo esc_html($external ? __('Preview Chapters', 'author-theme') : __('Chapter List', 'author-theme')); ?></a><?php endif; ?>
                     </div>
                 </div>
                 <?php if ($metadata) : ?>
@@ -113,6 +116,7 @@ foreach ($books as $book) {
                             <?php endif; ?>
                             <div>
                                 <h3><a href="<?php echo esc_url(get_permalink($book)); ?>"><?php echo esc_html(get_the_title($book)); ?></a></h3>
+                                <?php if (!$short_stories && !$protected && ($availability = author_theme_book_availability_label($book->ID))) : ?><p class="author-book-availability"><?php echo esc_html($availability); ?></p><?php endif; ?>
                                 <?php if ($status) : ?><p class="books-kicker"><?php echo esc_html($status); ?></p><?php endif; ?>
                                 <?php if (!$protected) : ?><p><?php echo esc_html(author_theme_home_summary($book, 32)); ?></p><?php endif; ?>
                             </div>
