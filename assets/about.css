@@ -1,9 +1,9 @@
 main.author-about {
-    --about-ink: #182e37;
-    --about-rule: #b99884;
+    --about-ink: var(--author-ink);
+    --about-rule: var(--author-border);
     max-width: none;
     padding: 0;
-    background: #fbf1e5;
+    background: var(--author-paper);
     color: var(--about-ink);
 }
 .author-about-banner {
@@ -14,7 +14,7 @@ main.author-about {
     min-height: clamp(9rem, 18vw, 17rem);
     padding: 1.5rem;
     overflow: hidden;
-    background: linear-gradient(170deg, #a8abc0, #e9c3ba 73%, #f4dcca);
+    background: var(--author-banner-fill);
     text-align: center;
 }
 .author-about-banner img {
@@ -29,7 +29,7 @@ main.author-about {
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: radial-gradient(ellipse, #fff1e3bc, transparent 78%);
+    background: radial-gradient(ellipse, rgba(var(--author-surface-rgb), 0.737), transparent 78%);
     content: '';
 }
 .author-about h1, .author-about h2 { line-height: 1.12; }
@@ -43,7 +43,7 @@ main.author-about {
     display: block;
     width: 65%;
     margin: .65rem auto 0;
-    border-top: .18rem solid #b17a66;
+    border-top: .18rem solid var(--author-highlight);
     border-radius: 50%;
     content: '';
 }
@@ -57,8 +57,8 @@ main.author-about {
 .author-about-photo, .author-about-postcard {
     display: block;
     width: 100%;
-    border: .6rem solid #fff8ed;
-    box-shadow: .25rem .6rem 1.3rem #67443638;
+    border: .6rem solid var(--author-surface);
+    box-shadow: .25rem .6rem 1.3rem rgba(var(--author-shadow-rgb), 0.220);
     transform: rotate(-5deg);
 }
 .author-about-portrait::after {
@@ -67,7 +67,7 @@ main.author-about {
     left: 38%;
     width: 30%;
     height: 1.55rem;
-    background: #d7b68a9c;
+    background: rgba(var(--author-muted-rgb), 0.612);
     transform: rotate(-7deg);
     content: '';
 }
@@ -78,7 +78,7 @@ main.author-about {
 .author-about-interests li { width: min(100%, 10rem); }
 .author-about-interests strong, .author-about-interests span { display: block; }
 .author-about-interests span { font-size: .9rem; }
-.author-about-story img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: .5rem solid #fff8ed; transform: rotate(-2deg); box-shadow: .2rem .4rem 1rem #67443625; }
+.author-about-story img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: .5rem solid var(--author-surface); transform: rotate(-2deg); box-shadow: .2rem .4rem 1rem rgba(var(--author-shadow-rgb), 0.145); }
 @media (min-width: 48rem) {
     .author-about-intro.has-portrait { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
     .author-about-story.has-story-image { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
