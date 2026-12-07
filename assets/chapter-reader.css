@@ -210,7 +210,9 @@ body.single-chapter {
 .chapter-comment-identity { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; margin-block: .75rem; }
 .chapter-comment-identity p { flex-basis: 100%; margin: 0; }
 
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
+    .chapter-prose [data-chapter-paragraph] { cursor: pointer; }
+    .chapter-paragraph-discussion { min-height: 2.75rem; width: 2.65rem; touch-action: manipulation; }
     .chapter-prose .chapter-paragraph-discussion:empty {
         opacity: 0;
         pointer-events: none;
@@ -221,6 +223,7 @@ body.single-chapter {
         pointer-events: auto;
     }
     .chapter-prose .chapter-paragraph-discussion:empty::before {
+        font-size: 1.15rem;
         width: auto;
         height: auto;
         border: 0;
@@ -241,3 +244,101 @@ body.single-chapter {
     border-radius: .35rem;
 }
 .chapter-support p { flex: 1 1 15rem; margin: 0; }
+
+/* Inline discussion: desktop side panel and mobile full-screen slide-in. */
+.chapter-paragraph-selected {
+    background: var(--author-muted);
+    outline: .15rem solid var(--author-muted);
+    border-radius: .25rem;
+}
+html.chapter-drawer-open { overflow: hidden; }
+html.chapter-drawer-open body {
+    position: fixed;
+    top: var(--chapter-scroll-offset, 0px);
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+}
+.chapter-discussion-drawer {
+    --reader-ink: var(--author-ink);
+    --reader-teal: var(--author-accent);
+    --reader-rule: var(--author-border);
+    --reader-peach: var(--author-muted);
+    position: fixed;
+    inset: 0 0 0 auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-inline-start: 1px solid var(--author-border);
+    width: min(29rem, 100vw);
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100%;
+    background: var(--author-surface);
+    color: var(--author-ink);
+    box-shadow: -.5rem 0 2rem rgba(var(--author-shadow-rgb), .16);
+    font: 1rem/1.5 system-ui, sans-serif;
+    overflow: hidden;
+}
+.chapter-discussion-drawer[open] {
+    display: flex;
+    flex-direction: column;
+    animation: author-drawer-in .2s ease-out;
+}
+.chapter-discussion-drawer::backdrop { background: rgba(var(--author-shadow-rgb), .14); }
+@keyframes author-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.chapter-drawer-header {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: max(.8rem, env(safe-area-inset-top)) 1rem .8rem;
+    border-bottom: 1px solid var(--author-border);
+}
+.chapter-drawer-header h2 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.chapter-drawer-close {
+    flex: none;
+    padding: .65rem .85rem;
+    border: 1px solid var(--author-border);
+    border-radius: .4rem;
+    color: var(--author-accent);
+    background: var(--author-surface);
+    font: inherit;
+    cursor: pointer;
+}
+.chapter-drawer-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 1rem max(1.5rem, env(safe-area-inset-bottom));
+}
+.chapter-drawer-quote {
+    margin: 0 0 1rem;
+    padding: .85rem 1rem;
+    border-inline-start: .2rem solid var(--author-highlight);
+    border-radius: .25rem;
+    background: var(--author-muted);
+    font: 1.05rem/1.55 Georgia, serif;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.chapter-drawer-status { margin: .6rem 0; font-size: .9rem; }
+.chapter-drawer-status:empty { display: none; }
+.chapter-drawer-thread .chapter-comments { margin: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+.chapter-drawer-thread .chapter-comments > h2 { font-size: 1rem; margin: .75rem 0; }
+.chapter-drawer-thread #reply-title { font-size: .95rem; }
+.chapter-drawer-thread #commentform textarea { min-height: 5rem; font-size: 16px; }
+.chapter-drawer-thread #commentform input { font-size: 16px; }
+.chapter-drawer-thread .chapter-comment-list .children { padding-inline-start: .65rem; }
+.chapter-drawer-thread .chapter-comments [hidden] { display: none !important; }
+.chapter-discussion-toggle { padding: .5rem .75rem; color: var(--author-accent); background: var(--author-surface); border: 1px solid var(--author-border); border-radius: .4rem; font: .85rem/1.4 system-ui, sans-serif; cursor: pointer; }
+@media (max-width: 48rem) {
+    .chapter-discussion-drawer { width: 100%; border: 0; box-shadow: none; }
+    .chapter-discussion-drawer::backdrop { background: var(--author-surface); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .chapter-discussion-drawer[open] { animation: none; }
+}
