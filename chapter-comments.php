@@ -4,6 +4,14 @@
     data-paragraph="<?php echo esc_attr($paragraph); ?>"
     data-link-label="<?php esc_attr_e('Discuss paragraph %s', 'author-theme'); ?>"
     data-count-label="<?php esc_attr_e('Discuss paragraph %1$s (%2$s)', 'author-theme'); ?>"
+    data-close-label="<?php esc_attr_e('Back', 'author-theme'); ?>"
+    data-drawer-label="<?php esc_attr_e('Paragraph discussion', 'author-theme'); ?>"
+    data-loading-label="<?php esc_attr_e('Loading comments…', 'author-theme'); ?>"
+    data-error-label="<?php esc_attr_e('Could not load the discussion. Please try again.', 'author-theme'); ?>"
+    data-sending-label="<?php esc_attr_e('Posting comment…', 'author-theme'); ?>"
+    data-submit-error-label="<?php esc_attr_e('Could not post the comment. Please try again.', 'author-theme'); ?>"
+    data-open-page-label="<?php esc_attr_e('Open discussion as a page', 'author-theme'); ?>"
+    data-reply-label="<?php esc_attr_e('Replying to comment', 'author-theme'); ?>"
     data-chapter-url="<?php echo esc_url(get_permalink()); ?>">
     <?php if ($paragraph) : ?>
         <a href="<?php echo esc_url(get_permalink() . '#chapter-discussion'); ?>"><?php esc_html_e('All chapter comments', 'author-theme'); ?></a>
