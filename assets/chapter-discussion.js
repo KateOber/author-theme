@@ -83,7 +83,14 @@
     }
 
     setupGuest(original);
-    if (!('HTMLDialogElement' in window) || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
+    if (!('HTMLDialogElement' in window) || typeof HTMLDialogElement.prototype.showModal !== 'function') {
+        const selected = original.dataset.paragraph;
+        if (paragraphs.has(selected)) {
+            paragraphs.get(selected).after(original);
+            links.get(selected).setAttribute('aria-current', 'true');
+        }
+        return;
+    }
 
     const dialog = document.createElement('dialog');
     dialog.className = 'chapter-discussion-drawer';
@@ -112,6 +119,7 @@
     let active = null;
     let requestId = 0;
     let savedScroll = 0;
+    let savedScrollRestoration = 'auto';
     let previousFocus = null;
     let fetchController = null;
     let sent = false;
@@ -125,6 +133,10 @@
     }
     function lock() {
         savedScroll = window.scrollY;
+        if ('scrollRestoration' in history) {
+            savedScrollRestoration = history.scrollRestoration;
+            history.scrollRestoration = 'manual';
+        }
         document.body.style.setProperty('--chapter-scroll-offset', '-' + savedScroll + 'px');
         document.documentElement.classList.add('chapter-drawer-open');
     }
@@ -132,13 +144,14 @@
         document.documentElement.classList.remove('chapter-drawer-open');
         document.body.style.removeProperty('--chapter-scroll-offset');
         window.scrollTo(0, savedScroll);
+        if ('scrollRestoration' in history) history.scrollRestoration = savedScrollRestoration;
     }
     function showError(number) {
         status.textContent = strings.error;
         const fallback = document.createElement('a');
         fallback.href = urlFor(number);
         fallback.textContent = strings.openPage;
-        // A fresh page with fallback=1 bypasses the overlay.
+        // A fresh page with discussion_page=1 bypasses the overlay.
         const url = new URL(urlFor(number));
         url.searchParams.set('discussion_page', '1');
         fallback.href = url;
@@ -296,7 +309,10 @@
 
     const initial = getNumber();
     const fallbackPage = new URL(location.href).searchParams.has('discussion_page');
-    if (initial && !fallbackPage) open(initial, false);
+    if (initial && !fallbackPage) {
+        paragraphs.get(initial).scrollIntoView({ block: 'center' });
+        open(initial, false);
+    }
     if (initial && fallbackPage) {
         paragraphs.get(initial)?.after(original);
         links.get(initial)?.setAttribute('aria-current', 'true');
