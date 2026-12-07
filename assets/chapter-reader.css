@@ -1,13 +1,13 @@
 body.single-chapter {
-    background: #faf3e9;
-    color: #172830;
+    background: var(--author-paper);
+    color: var(--author-ink);
 }
 
 .single-chapter .chapter-page {
-    --reader-ink: #172830;
-    --reader-teal: #245464;
-    --reader-rule: #e5cdb9;
-    --reader-peach: #f6d7c8;
+    --reader-ink: var(--author-ink);
+    --reader-teal: var(--author-accent);
+    --reader-rule: var(--author-border);
+    --reader-peach: var(--author-muted);
     max-width: none;
     padding: 0;
 }
@@ -107,7 +107,7 @@ body.single-chapter {
 .chapter-previous { grid-column: 1; grid-row: 1; color: var(--reader-teal); }
 .chapter-list-link { grid-column: 2; grid-row: 1; color: var(--reader-ink); }
 .chapter-list-link span { font-size: 1.45rem; line-height: 1; }
-.chapter-next { grid-column: 3; grid-row: 1; background: var(--reader-teal); color: #fff; }
+.chapter-next { grid-column: 3; grid-row: 1; background: var(--reader-teal); color: var(--author-button-text); }
 .chapter-pagination a:hover { text-decoration: underline; }
 .chapter-page a:focus-visible { outline: 2px solid var(--reader-teal); outline-offset: 3px; }
 
@@ -125,9 +125,9 @@ body.single-chapter {
     width: 100%;
     max-width: 100%;
     padding: .6rem;
-    border: 1px solid #a99382;
+    border: 1px solid var(--author-border);
     border-radius: .4rem;
-    background: #fffaf4;
+    background: var(--author-surface);
     color: inherit;
     font: inherit;
 }
@@ -137,8 +137,8 @@ body.single-chapter {
     padding: .45rem 1rem;
     border: 0;
     border-radius: .4rem;
-    background: #a64938;
-    color: #fff;
+    background: var(--author-highlight);
+    color: var(--author-button-text);
     font: inherit;
     cursor: pointer;
 }
@@ -155,7 +155,7 @@ body.single-chapter {
         align-self: stretch;
         padding: 2rem clamp(1rem, 3vw, 2.5rem);
         border-inline-end: 1px solid var(--reader-rule);
-        background: #f7eddf;
+        background: var(--author-muted);
         font-size: 1rem;
         overflow-wrap: anywhere;
     }
@@ -204,7 +204,7 @@ body.single-chapter {
 .chapter-paragraph-discussion:hover,
 .chapter-paragraph-discussion:focus-visible,
 .chapter-paragraph-discussion[aria-current],
-.chapter-paragraph-discussion.has-comments { background: #f5dfce; border-radius: .4rem; }
+.chapter-paragraph-discussion.has-comments { background: var(--author-muted); border-radius: .4rem; }
 .chapter-prose .chapter-comments { margin-block: 1rem 2rem; font-size: 1rem; }
 .chapter-discussion-toggle { margin-block-end: 1rem; }
 .chapter-comment-identity { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; margin-block: .75rem; }
