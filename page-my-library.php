@@ -14,7 +14,7 @@ while (have_posts()) :
             <section class="library-panel library-guest">
                 <span class="library-icon"><?php author_theme_library_icon('user'); ?></span>
                 <h2><?php esc_html_e('Your next chapter awaits', 'author-theme'); ?></h2>
-                <p><?php esc_html_e('Sign in to keep your reading progress together and continue your stories on any device. Reading is always available without an account.', 'author-theme'); ?></p>
+                <p><?php esc_html_e('Sign in to save chapter bookmarks, track your progress, and continue your stories on any device. Reading is always available without an account.', 'author-theme'); ?></p>
                 <div class="library-actions">
                     <a class="library-button" href="<?php echo esc_url(wp_login_url(get_permalink())); ?>"><?php esc_html_e('Sign in', 'author-theme'); ?></a>
                     <?php if (get_option('users_can_register')) : ?>
@@ -114,12 +114,31 @@ while (have_posts()) :
                     <?php endif; ?>
                 </section>
 
-                <section class="library-panel library-bookmarks" aria-labelledby="library-bookmarks-title">
-                    <div class="library-section-heading"><h2 id="library-bookmarks-title"><?php esc_html_e('Saved bookmarks', 'author-theme'); ?></h2></div>
-                    <div class="library-empty">
-                        <span class="library-icon"><?php author_theme_library_icon('bookmark'); ?></span>
-                        <div><h3><?php esc_html_e('Keep your favorite moments', 'author-theme'); ?></h3><p><?php esc_html_e('Bookmarking is coming soon.', 'author-theme'); ?></p></div>
-                    </div>
+                <section class="library-panel library-bookmarks" data-bookmark-panel aria-labelledby="library-bookmarks-title">
+                    <div class="library-section-heading"><h2 id="library-bookmarks-title" tabindex="-1"><?php esc_html_e('Saved bookmarks', 'author-theme'); ?></h2></div>
+                    <?php $bookmarks = function_exists('ar_library_bookmarks') ? ar_library_bookmarks() : null; ?>
+                    <?php if (is_array($bookmarks)) : ?>
+                        <div role="status" data-bookmark-status></div>
+                        <ul class="library-bookmark-list">
+                            <?php foreach ($bookmarks as $chapter_id => $book_id) : ?>
+                                <li data-bookmark-row>
+                                    <p class="library-kicker"><?php echo esc_html(get_the_title($book_id)); ?></p>
+                                    <h3><a href="<?php echo esc_url(get_permalink($chapter_id)); ?>"><?php echo esc_html(get_the_title($chapter_id)); ?></a></h3>
+                                    <div class="library-actions">
+                                        <a class="library-button" href="<?php echo esc_url(get_permalink($chapter_id)); ?>"><?php esc_html_e('Open chapter', 'author-theme'); ?></a>
+                                        <?php ar_bookmark_button($chapter_id, true); ?>
+                                    </div>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <div class="library-empty" data-bookmark-empty <?php if ($bookmarks) echo 'hidden'; ?>>
+                            <span class="library-icon"><?php author_theme_library_icon('bookmark'); ?></span>
+                            <div><h3><?php esc_html_e('No saved chapters yet', 'author-theme'); ?></h3>
+                            <p><?php esc_html_e('Select “Bookmark chapter” while reading to find that chapter here.', 'author-theme'); ?></p></div>
+                        </div>
+                    <?php else : ?>
+                        <p><?php esc_html_e('Bookmarks are currently unavailable. You can still read and browse books.', 'author-theme'); ?></p>
+                    <?php endif; ?>
                 </section>
 
                 <section class="library-panel library-achievements" aria-labelledby="library-achievements-title">

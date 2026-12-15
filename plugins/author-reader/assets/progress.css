@@ -54,3 +54,8 @@ html.chapter-drawer-open .author-reader-floating { display: none !important; }
     .author-reader-preference { flex-basis: 100%; }
     .author-reader-floating { inset-inline-end: .5rem; }
 }
+.author-reader-actions .ar-sign-in { color: var(--author-accent, LinkText); text-decoration: underline; }
+.author-reader-actions [data-ar-bookmark] { display: inline-flex; align-items: center; gap: .4rem; }
+.author-reader-actions [aria-pressed="true"] { background: var(--author-accent, Highlight); color: var(--author-button-text, HighlightText); }
+.author-reader-actions [aria-pressed="true"] svg { fill: currentColor; }
+.author-reader-controls [data-bookmark-status]:empty { margin-top: -.75rem; }

@@ -1,6 +1,6 @@
-# Author Reader — foundation (0.1.1)
+# Author Reader — chapter bookmarks (0.2.0)
 
-This companion plugin is intentionally separate from the theme. It creates four versioned WordPress database tables using the site's configured prefix. Only progress is functional in phase one; bookmark/achievement/event tables are reserved for later phases and no analytics events are recorded in them yet.
+This companion plugin is intentionally separate from the theme. It creates four versioned WordPress database tables using the site's configured prefix. Progress and chapter bookmarks are active. Achievement and event tables are reserved for later phases and no analytics events are recorded in them yet.
 
 ## Install and configure
 
@@ -9,7 +9,7 @@ This companion plugin is intentionally separate from the theme. It creates four 
 3. Enable Remember my place on a public chapter. Guests save locally in the browser; signed-in readers sync with WordPress. Automatic position is approximate; Mark as read is explicitly reader-reported. The browser stores a saving preference per account/browser; turning saving off stops new writes, and My Library can clear server history. Clearing browser site data removes guest data. No new guest analytics identifiers are created.
 4. Exclude authenticated chapter pages, /my-library/, and /wp-json/author-reader/v1/* from any page/CDN cache. Ensure WP's logged-in cookies bypass caching. Never serve cached REST nonces or personal pages to other users.
 5. Protected, draft, private and hidden non-preview chapters and protected parent books are not tracked. External-book public previews are tracked as chapters, not completed books. No book completion is inferred.
-6. Review the suggested privacy policy text in Settings → Privacy, including the separate analytics consent policy. Progress is saved until erased or the account is deleted. Use WordPress Tools → Export/Erase Personal Data for progress. Keep a backup before uninstalling; deactivation intentionally preserves data. Review a retention schedule before enabling future analytics event collection.
+6. Review the suggested privacy policy text in Settings → Privacy, including the separate analytics consent policy. Progress is saved until erased or the account is deleted. Use WordPress Tools → Export/Erase Personal Data for progress and bookmarks. Keep a backup before uninstalling; deactivation intentionally preserves data. Review a retention schedule before enabling future analytics event collection.
 
 ## GA4 (separate, requires site and Google access)
 
@@ -26,8 +26,12 @@ In WordPress Plugins, install and activate Site Kit by Google. Connect the site 
 - Confirm site caches don't expose private responses or stale nonces; check browser console, PHP error logs and DB permissions.
 - Verify GA Realtime separately after consent and setup.
 
-Limitations: active seconds and scroll position are estimates, not verified reading. Concurrent devices use last received position, and a failed/unloaded network request may lose the latest save. Position can shift after manuscript edits. No guest-to-account import, public profiles, bookmark/achievement engine, or custom analytics dashboard in this release.
+Limitations: active seconds and scroll position are estimates, not verified reading. Concurrent devices use last received position, and a failed/unloaded network request may lose the latest save. Position can shift after manuscript edits. No guest-to-account import, public profiles, passage bookmarks, achievements, or custom analytics dashboard in this release.
 
-## Updating from 0.1.0
+## Updating from 0.1.x
+
+Upload the complete 0.2.0 ZIP in WordPress and choose Replace current with uploaded. Keep the plugin active. No table migration is required. Include assets/bookmarks.js. Test Bookmark chapter with progress disabled, reload, open from My Library, remove the last entry and check the empty state. Clearing progress keeps bookmarks. Guests can sign in and return to the chapter. Only chapter-level records (paragraph zero) are used.
+
+## Earlier progress changes
 
 Replace the complete installed author-reader directory (including assets/progress.css, assets/progress.js and author-reader.php); do not uninstall or delete the database tables. The schema is unchanged. Clear browser and host/CDN caches. The matching theme update styles the paragraph comment toggle. The visible chapter depth meter does not require saving consent and does not imply completion. Signed-in saving remains opt-in per browser; an authorization/load error is shown rather than silently falling back to another user's local data. If the server returns an error, inspect the progress REST request and response in browser developer tools (do not share cookies or nonce values).

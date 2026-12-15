@@ -105,3 +105,9 @@
     .library-profile-actions { flex-basis: 100%; margin-inline-start: 0; }
     .library-book .library-button { min-height: 2.5rem; padding-inline: .65rem; }
 }
+.library-bookmarks [hidden] { display: none !important; }
+.library-bookmark-list { margin: 0; padding: 0; list-style: none; }
+.library-bookmark-list li + li { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--author-border); }
+.library-bookmark-list .library-actions { margin-top: .7rem; }
+.library-bookmark-list button { cursor: pointer; }
+.library-bookmarks [data-bookmark-status]:not(:empty) { margin-bottom: 1rem; color: var(--author-accent); }

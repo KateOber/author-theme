@@ -2,7 +2,7 @@
 defined('ABSPATH') || exit;
 
 /**
- * Read-only presentation adapter for the installed Author Reader 0.1.x plugin.
+ * Read-only presentation adapter for the installed Author Reader plugin.
  * Only the current user's publicly accessible chapter records are returned.
  */
 function author_theme_library_data() {
