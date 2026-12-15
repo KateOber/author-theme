@@ -150,3 +150,5 @@ body.home {
     .author-home-feature.has-cover.has-chapters { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .9fr); }
     .author-home-feature.has-cover.has-chapters .author-home-recent { grid-column: auto; }
 }
+
+.author-home-recent-book { display: block; font-size: .76rem; font-weight: 600; line-height: 1.35; margin-bottom: .15rem; overflow-wrap: anywhere; }

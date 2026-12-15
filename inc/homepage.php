@@ -71,3 +71,50 @@ function author_theme_home_page($key) {
 function author_theme_home_summary($post, $words) {
     return wp_trim_words(wp_strip_all_tags(strip_shortcodes(get_the_excerpt($post))), $words);
 }
+
+
+/**
+ * Most recently published readable chapters across the public catalogue.
+ * Keep editorial featured-book selection independent of the release feed.
+ */
+function author_theme_home_recent_chapters($limit = 3) {
+    $limit = max(1, min(20, absint($limit)));
+    $books = get_posts([
+        'post_type' => 'book',
+        'post_status' => 'publish',
+        'has_password' => false,
+        'numberposts' => -1,
+        'fields' => 'ids',
+    ]);
+    $full = [];
+    $preview = [];
+    foreach ($books as $book_id) {
+        if (author_theme_book_is_external($book_id)) {
+            $preview[] = $book_id;
+        } else {
+            $full[] = $book_id;
+        }
+    }
+    $eligible = ['relation' => 'OR'];
+    if ($full) {
+        $eligible[] = ['key' => 'book_id', 'value' => $full, 'compare' => 'IN'];
+    }
+    if ($preview) {
+        $eligible[] = [
+            'relation' => 'AND',
+            ['key' => 'book_id', 'value' => $preview, 'compare' => 'IN'],
+            ['key' => '_author_preview_chapter', 'value' => '1'],
+        ];
+    }
+    if (count($eligible) === 1) {
+        return [];
+    }
+    return get_posts([
+        'post_type' => 'chapter',
+        'post_status' => 'publish',
+        'has_password' => false,
+        'posts_per_page' => $limit,
+        'orderby' => ['date' => 'DESC', 'ID' => 'DESC'],
+        'meta_query' => $eligible,
+    ]);
+}

@@ -6,6 +6,7 @@ if (is_paged()) {
 
 get_header();
 $featured = author_theme_home_featured_book();
+$recent_chapters = author_theme_home_recent_chapters(3);
 $about = author_theme_home_page('about');
 $hero_image = absint(get_theme_mod('author_home_hero_image', 0));
 $about_image = absint(get_theme_mod('author_home_about_image', 0));
@@ -46,10 +47,8 @@ $blog_page = (int) get_option('page_for_posts');
             $external = author_theme_book_is_external($featured->ID);
             $purchase_url = author_theme_ebook_url($featured->ID);
             $chapters = array_values(array_filter(author_theme_book_chapters($featured->ID), static function ($chapter) { return !$chapter->post_password; }));
-            usort($chapters, static function ($a, $b) { return strcmp($b->post_date, $a->post_date) ?: ($b->ID <=> $a->ID); });
-            $chapters = array_slice($chapters, 0, 3);
             ?>
-            <section class="author-home-feature<?php echo has_post_thumbnail($featured) ? ' has-cover' : ''; ?><?php echo $chapters ? ' has-chapters' : ''; ?>" aria-labelledby="author-home-book">
+            <section class="author-home-feature<?php echo has_post_thumbnail($featured) ? ' has-cover' : ''; ?><?php echo $recent_chapters ? ' has-chapters' : ''; ?>" aria-labelledby="author-home-book">
                 <?php if (has_post_thumbnail($featured)) : ?>
                     <a class="author-home-cover" href="<?php echo esc_url($book_url); ?>" aria-label="<?php echo esc_attr(get_the_title($featured)); ?>">
                         <?php echo get_the_post_thumbnail($featured, 'medium_large', ['alt' => '']); ?>
@@ -66,21 +65,10 @@ $blog_page = (int) get_option('page_for_posts');
                         <?php if ($chapters) : ?><a class="author-home-button is-outline" href="<?php echo esc_url($book_url . '#chapters'); ?>"><?php echo esc_html($external ? __('Preview Chapters', 'author-theme') : __('Chapter List', 'author-theme')); ?></a><?php endif; ?>
                     </div>
                 </div>
-                <?php if ($chapters) : ?>
-                    <section class="author-home-recent" aria-labelledby="author-home-recent-title">
-                        <h3 id="author-home-recent-title"><?php echo esc_html($external ? __('Preview Chapters', 'author-theme') : __('Recent Chapters', 'author-theme')); ?></h3>
-                        <ul>
-                            <?php foreach ($chapters as $chapter) : ?>
-                                <li>
-                                    <a href="<?php echo esc_url(get_permalink($chapter)); ?>"><?php echo esc_html(get_the_title($chapter)); ?></a>
-                                    <time datetime="<?php echo esc_attr(get_the_date('c', $chapter)); ?>"><?php echo esc_html(get_the_date('', $chapter)); ?></time>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
-                        <a href="<?php echo esc_url($book_url . '#chapters'); ?>"><?php echo esc_html($external ? __('All Previews', 'author-theme') : __('All Chapters', 'author-theme')); ?> →</a>
-                    </section>
-                <?php endif; ?>
+                <?php get_template_part('template-parts/home-recent-chapters', null, ['chapters' => $recent_chapters]); ?>
             </section>
+        <?php elseif ($recent_chapters) : ?>
+            <?php get_template_part('template-parts/home-recent-chapters', null, ['chapters' => $recent_chapters]); ?>
         <?php endif; ?>
 
         <?php if ($links) : ?>
