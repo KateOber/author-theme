@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Author Reader
  * Description: Private reader progress for the Author Theme, with a foundation for bookmarks and achievements.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Requires PHP: 7.4
  * Text Domain: author-reader
  */
@@ -190,7 +190,8 @@ add_action('template_redirect', function () {
 add_action('wp_enqueue_scripts', function () {
     if (!is_singular('chapter') || !ar_available_book(get_queried_object_id())) return;
     $id = get_queried_object_id();
-    wp_enqueue_script('author-reader-progress', plugins_url('assets/progress.js', __FILE__), [], '0.1.0', true);
+    wp_enqueue_style('author-reader-progress', plugins_url('assets/progress.css', __FILE__), [], '0.1.1');
+    wp_enqueue_script('author-reader-progress', plugins_url('assets/progress.js', __FILE__), [], '0.1.1', true);
     wp_add_inline_script('author-reader-progress', 'window.authorReader = ' . wp_json_encode([
         'chapter' => $id,
         'account' => get_current_user_id(),
@@ -202,6 +203,11 @@ add_action('wp_enqueue_scripts', function () {
             'local' => __('Progress saved on this browser', 'author-reader'),
             'disabled' => __('Automatic saving is off.', 'author-reader'),
             'read' => __('Marked as read', 'author-reader'),
+            'saving' => __('Saving…', 'author-reader'),
+            'enabled' => __('Your place will be saved as you read.', 'author-reader'),
+            'loading' => __('Loading saved progress…', 'author-reader'),
+            'storage' => __('Browser storage is unavailable. Guest progress cannot be saved.', 'author-reader'),
+            'session' => __('Your session expired. Reload the chapter and sign in if needed.', 'author-reader'),
         ],
     ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ';', 'before');
 });
@@ -209,10 +215,20 @@ add_action('author_reader_controls', function ($chapter_id) {
     if (!ar_available_book($chapter_id)) return;
     ?>
     <div class="author-reader-controls" data-reader-controls hidden>
-        <label><input type="checkbox" data-reader-enabled> <?php esc_html_e('Remember my place', 'author-reader'); ?></label>
-        <button type="button" data-reader-resume hidden><?php esc_html_e('Resume reading', 'author-reader'); ?></button>
-        <button type="button" data-reader-mark hidden><?php esc_html_e('Mark as read', 'author-reader'); ?></button>
-        <span data-reader-status role="status" aria-live="polite"></span>
+        <div class="author-reader-meter">
+            <label for="author-reader-depth"><?php esc_html_e('Chapter progress', 'author-reader'); ?></label>
+            <output data-reader-percent for="author-reader-depth">0%</output>
+            <progress id="author-reader-depth" data-reader-depth max="100" value="0"></progress>
+        </div>
+        <div class="author-reader-actions">
+            <label class="author-reader-preference"><input type="checkbox" data-reader-enabled> <?php esc_html_e('Remember my place', 'author-reader'); ?></label>
+            <button type="button" data-reader-resume hidden><?php esc_html_e('Resume reading', 'author-reader'); ?></button>
+            <button type="button" data-reader-mark disabled><?php esc_html_e('Mark as read', 'author-reader'); ?></button>
+        </div>
+        <span data-reader-status role="status" aria-live="polite"><?php esc_html_e('Automatic saving is off.', 'author-reader'); ?></span>
+        <div class="author-reader-floating" data-reader-floating aria-hidden="true" hidden>
+            <span data-reader-floating-percent>0%</span><span class="author-reader-floating-track"><span data-reader-floating-fill></span></span>
+        </div>
     </div>
     <?php
 });

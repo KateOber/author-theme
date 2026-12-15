@@ -334,7 +334,25 @@ html.chapter-drawer-open body {
 .chapter-drawer-thread #commentform input { font-size: 16px; }
 .chapter-drawer-thread .chapter-comment-list .children { padding-inline-start: .65rem; }
 .chapter-drawer-thread .chapter-comments [hidden] { display: none !important; }
-.chapter-discussion-toggle { padding: .5rem .75rem; color: var(--author-accent); background: var(--author-surface); border: 1px solid var(--author-border); border-radius: .4rem; font: .85rem/1.4 system-ui, sans-serif; cursor: pointer; }
+.chapter-discussion-toggle[hidden] { display: none !important; }
+.chapter-discussion-toggle {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 2.75rem;
+    padding: .45rem .85rem;
+    color: var(--author-accent);
+    background: var(--author-surface);
+    border: 1px solid var(--author-accent);
+    border-radius: 999px;
+    font: 600 .85rem/1.35 system-ui, sans-serif;
+    cursor: pointer;
+}
+.chapter-discussion-toggle::before { content: ''; width: .8rem; height: .65rem; border: 1.5px solid currentColor; border-radius: .3rem .3rem .3rem 0; }
+.chapter-discussion-toggle:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.chapter-discussion-toggle[aria-pressed="true"] { background: var(--author-accent); color: var(--author-button-text); }
+.chapter-discussion-toggle:focus-visible { outline: 2px solid var(--author-accent); outline-offset: 3px; }
 @media (max-width: 48rem) {
     .chapter-discussion-drawer { width: 100%; border: 0; box-shadow: none; }
     .chapter-discussion-drawer::backdrop { background: var(--author-surface); }
