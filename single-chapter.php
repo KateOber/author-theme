@@ -74,6 +74,7 @@
                 <?php if ($show_comments) : ?>
                     <button class="chapter-discussion-toggle" type="button" aria-pressed="false" hidden><?php esc_html_e('Show paragraph comment controls', 'author-theme'); ?></button>
                 <?php endif; ?>
+                <?php if (!$protected) do_action('author_reader_controls', $chapter_id); ?>
                 <div class="chapter-prose">
                     <?php
                     if ($show_comments) {
