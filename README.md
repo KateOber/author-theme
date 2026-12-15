@@ -42,3 +42,15 @@ In the Book editor, choose **Reading Availability → Read online** (default) or
 ## Paragraph discussions
 
 Chapters default to allowing comments, but existing chapters respect their saved Discussion setting. If a chapter has no discussion controls, check **Chapters → Edit chapter → Discussion → Allow comments**. Use actual paragraph blocks rather than manual line breaks. Desktop readers open a right-hand discussion drawer; touch readers can tap a paragraph or its side-rail control to open a sliding discussion, full-screen on narrow screens. The theme uses the native WordPress comment form, moderation, accounts, and threaded replies; a failed discussion request offers a regular page fallback. Existing paragraph numbers and comment metadata are unchanged. Editing paragraph boundaries/order can still shift associations; do not merge or reorder commented paragraphs without reviewing their threads.
+
+## My Library
+
+Publish a blank, public, top-level page titled **My Library** with the slug `my-library` and the default template. Use pretty permalinks for `/my-library/`. The theme adds a profile icon beside Search automatically. Leave the page out of custom menus to avoid a duplicate link.
+
+Guests see sign-in and a link to the book archive. To offer sign-up on a single site, first confirm **Settings → General → New User Default Role** is **Subscriber**, then enable **Anyone can register** if desired. This changes registration site-wide. Chapter reading and guest comment settings are independent.
+
+**Edit profile** opens the WordPress profile editor. Save a nickname and choose it under **Display name publicly as**. WordPress uses Gravatar by default when avatars are enabled under **Settings → Discussion**. The theme stores no additional account data, reading history, bookmarks or achievements.
+
+Exclude the library URL (including query strings) from full-page and CDN caches and bypass caches for signed-in users. The theme sends private, no-store headers when WordPress handles the request.
+
+Before release, sign in from the library as a subscriber and check the return URL, profile editor and updated name. Sign out and revisit the page in a private window and as a second subscriber to check account isolation. Verify chapter sign-in still returns to the selected discussion and logged-out reading still works.

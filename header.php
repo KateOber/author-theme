@@ -7,6 +7,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<?php $library_page = author_theme_home_page('my-library'); ?>
 <header class="site-header">
     <div class="site-header-inner">
         <div class="site-brand">
@@ -25,13 +26,23 @@
                     <li><a href="<?php echo esc_url(get_post_type_archive_link('book')); ?>"<?php if (is_post_type_archive('book')) : ?> aria-current="page"<?php endif; ?>><?php esc_html_e('Books', 'author-theme'); ?></a></li>
                     <?php
                     $shop_page = get_page_by_path('shop');
-                    $excluded_pages = [(int) get_option('page_on_front'), $shop_page ? $shop_page->ID : 0];
+                    $excluded_pages = [$library_page ? $library_page->ID : 0, (int) get_option('page_on_front'), $shop_page ? $shop_page->ID : 0];
                     wp_list_pages(['title_li' => '', 'depth' => 1, 'exclude' => implode(',', array_filter($excluded_pages))]);
                     ?>
                 </ul>
             <?php endif; ?>
         </nav>
         <div class="site-header-tools">
+            <?php if ($library_page) : ?>
+                <a class="site-library" href="<?php echo esc_url(get_permalink($library_page)); ?>"
+                    title="<?php esc_attr_e('My Library', 'author-theme'); ?>"<?php if (is_page($library_page->ID)) : ?> aria-current="page"<?php endif; ?>>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="7" r="4"/>
+                        <path d="M4 21v-1a8 6 0 0 1 16 0v1"/>
+                    </svg>
+                    <span class="site-visually-hidden"><?php esc_html_e('My Library', 'author-theme'); ?></span>
+                </a>
+            <?php endif; ?>
             <details class="site-search">
                 <summary aria-label="<?php esc_attr_e('Search', 'author-theme'); ?>"><span class="site-search-icon" aria-hidden="true"></span></summary>
                 <div class="site-search-panel"><?php get_search_form(); ?></div>

@@ -68,3 +68,17 @@ add_action('wp_enqueue_scripts', function () {
         wp_enqueue_script('comment-reply');
     }
 });
+
+add_action('template_redirect', function () {
+    if (is_page('my-library')) {
+        nocache_headers();
+        header('Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0');
+    }
+});
+
+add_action('wp_enqueue_scripts', function () {
+    if (is_page('my-library')) {
+        $css = 'assets/library.css';
+        wp_enqueue_style('author-theme-library', get_theme_file_uri($css), ['author-theme'], (string) filemtime(get_theme_file_path($css)));
+    }
+});

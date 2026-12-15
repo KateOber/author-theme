@@ -1,0 +1,23 @@
+.reader-library { max-width: 64rem; padding-block: clamp(2rem, 6vw, 5rem); overflow-wrap: anywhere; }
+.reader-library h1 { margin: 0 0 1.5rem; font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.1; }
+.reader-library h2 { margin: 0; font-size: 1.4rem; line-height: 1.25; }
+.reader-library p { margin: .5rem 0 0; }
+.library-panel {
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    margin-bottom: 2rem;
+    background: var(--author-banner-fill);
+    border: 1px solid var(--author-border);
+    border-radius: 1rem;
+}
+.library-profile, .library-actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.library-profile > div { flex: 1 1 18rem; min-width: 0; }
+.library-profile .avatar { border-radius: 50%; align-self: flex-start; }
+.library-profile h2 { font-size: 1.8rem; }
+.library-actions { align-items: center; margin-top: 1rem; }
+.library-button { padding: .5rem 1.5rem; border-radius: 2rem; background: var(--author-accent); color: var(--author-button-text); text-decoration: none; }
+.library-button:hover { text-decoration: underline; }
+.library-shelves { display: grid; gap: 1.5rem; margin-bottom: 2rem; }
+.library-shelves section { border-top: 1px solid var(--author-border); padding-top: 1rem; }
+@media (min-width: 48rem) {
+    .library-shelves { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
