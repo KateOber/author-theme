@@ -1,5 +1,6 @@
 <?php
 defined('ABSPATH') || exit;
+require_once get_theme_file_path('inc/reader-library.php');
 get_header();
 while (have_posts()) :
     the_post();
@@ -10,56 +11,138 @@ while (have_posts()) :
         <?php if (post_password_required()) : ?>
             <?php echo get_the_password_form(); ?>
         <?php elseif (!is_user_logged_in()) : ?>
-            <section class="library-panel">
-                <h2><?php esc_html_e('Sign in to your library', 'author-theme'); ?></h2>
-                <p><?php esc_html_e('Use the same account you use for comments. You can read without signing in.', 'author-theme'); ?></p>
+            <section class="library-panel library-guest">
+                <span class="library-icon"><?php author_theme_library_icon('user'); ?></span>
+                <h2><?php esc_html_e('Your next chapter awaits', 'author-theme'); ?></h2>
+                <p><?php esc_html_e('Sign in to keep your reading progress together and continue your stories on any device. Reading is always available without an account.', 'author-theme'); ?></p>
                 <div class="library-actions">
                     <a class="library-button" href="<?php echo esc_url(wp_login_url(get_permalink())); ?>"><?php esc_html_e('Sign in', 'author-theme'); ?></a>
                     <?php if (get_option('users_can_register')) : ?>
-                        <a href="<?php echo esc_url(wp_registration_url()); ?>"><?php esc_html_e('Sign up', 'author-theme'); ?></a>
+                        <a class="library-button is-outline" href="<?php echo esc_url(wp_registration_url()); ?>"><?php esc_html_e('Create an account', 'author-theme'); ?></a>
                     <?php endif; ?>
                 </div>
             </section>
         <?php else : ?>
-            <?php $reader = wp_get_current_user(); ?>
-            <section class="library-panel library-profile">
-                <?php echo get_avatar($reader, 80, '', '', ['force_display' => false]); ?>
-                <div>
-                    <h2><?php echo esc_html($reader->display_name); ?></h2>
-                    <p><?php
-                        /* translators: %s: month and year the account was created. */
+            <?php
+            $reader = wp_get_current_user();
+            $library = author_theme_library_data();
+            $has_data = is_array($library);
+            $avatar = get_avatar($reader, 96, '', '', ['force_display' => false]);
+            ?>
+            <section class="library-panel library-profile" aria-label="<?php esc_attr_e('Your profile', 'author-theme'); ?>">
+                <div class="library-avatar">
+                    <?php if ($avatar) : ?>
+                        <?php echo $avatar; ?>
+                    <?php else : ?>
+                        <?php author_theme_library_icon('user'); ?>
+                    <?php endif; ?>
+                </div>
+                <div class="library-profile-copy">
+                    <p class="library-kicker"><?php esc_html_e('Your reading space', 'author-theme'); ?></p>
+                    <h2><?php echo esc_html(sprintf(__('Welcome back, %s', 'author-theme'), $reader->display_name)); ?></h2>
+                    <p class="library-meta"><?php
                         printf(esc_html__('Member since %s', 'author-theme'), esc_html(wp_date(_x('F Y', 'membership date', 'author-theme'), strtotime($reader->user_registered . ' UTC'))));
                     ?></p>
-                    <p><?php esc_html_e('Your display name and avatar can appear publicly on comments.', 'author-theme'); ?></p>
-                    <div class="library-actions">
-                        <?php if (current_user_can('edit_user', $reader->ID)) : ?>
-                            <a href="<?php echo esc_url(get_edit_profile_url($reader->ID)); ?>"><?php esc_html_e('Edit profile', 'author-theme'); ?></a>
-                        <?php endif; ?>
-                        <a href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>"><?php esc_html_e('Sign out', 'author-theme'); ?></a>
-                    </div>
+                </div>
+                <div class="library-actions library-profile-actions">
+                    <?php if (current_user_can('edit_user', $reader->ID)) : ?>
+                        <a class="library-button is-outline" href="<?php echo esc_url(get_edit_profile_url($reader->ID)); ?>"><?php author_theme_library_icon('settings'); ?><?php esc_html_e('Edit profile', 'author-theme'); ?></a>
+                    <?php endif; ?>
+                    <a class="library-text-link" href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>"><?php esc_html_e('Sign out', 'author-theme'); ?></a>
                 </div>
             </section>
+
+            <div class="library-stats" aria-label="<?php esc_attr_e('Reading statistics', 'author-theme'); ?>">
+                <div class="library-stat">
+                    <span class="library-stat-value"><?php echo $has_data ? esc_html(number_format_i18n($library['chapters_read'])) : '—'; ?></span>
+                    <span class="library-stat-label"><?php esc_html_e('Chapters read', 'author-theme'); ?></span>
+                </div>
+                <div class="library-stat">
+                    <span class="library-stat-value"><?php echo $has_data ? esc_html(number_format_i18n(count($library['books']))) : '—'; ?></span>
+                    <span class="library-stat-label"><?php esc_html_e('Books started', 'author-theme'); ?></span>
+                </div>
+                <div class="library-stat">
+                    <span class="library-stat-value">—</span>
+                    <span class="library-stat-label"><?php esc_html_e('Achievements', 'author-theme'); ?></span>
+                </div>
+            </div>
+
             <div class="library-shelves">
-                <section>
-                    <h2><?php esc_html_e('Continue reading', 'author-theme'); ?></h2>
-                    <?php if (has_action('author_reader_library')) : ?>
-                        <?php do_action('author_reader_library'); ?>
+                <section class="library-panel library-continue" aria-labelledby="library-continue-title">
+                    <div class="library-section-heading">
+                        <h2 id="library-continue-title"><?php esc_html_e('Continue reading', 'author-theme'); ?></h2>
+                        <?php if ($books_url) : ?>
+                            <a href="<?php echo esc_url($books_url); ?>"><?php esc_html_e('Browse books', 'author-theme'); ?> →</a>
+                        <?php endif; ?>
+                    </div>
+                    <?php if ($has_data && $library['books']) : ?>
+                        <div class="library-book-list">
+                            <?php foreach ($library['books'] as $entry) :
+                                $book_id = $entry['book_id'];
+                                $chapter_id = $entry['chapter_id'];
+                                $chapter_url = add_query_arg('resume', '1', get_permalink($chapter_id));
+                                ?>
+                                <article class="library-book">
+                                    <a class="library-cover" href="<?php echo esc_url(get_permalink($book_id)); ?>" aria-label="<?php echo esc_attr(get_the_title($book_id)); ?>">
+                                        <?php if (has_post_thumbnail($book_id)) : ?>
+                                            <?php echo get_the_post_thumbnail($book_id, 'medium', ['alt' => '', 'loading' => 'lazy']); ?>
+                                        <?php else : ?>
+                                            <?php author_theme_library_icon('book'); ?>
+                                        <?php endif; ?>
+                                    </a>
+                                    <div class="library-book-copy">
+                                        <h3><a href="<?php echo esc_url(get_permalink($book_id)); ?>"><?php echo esc_html(get_the_title($book_id)); ?></a></h3>
+                                        <p class="library-meta"><?php echo esc_html(get_the_title($chapter_id)); ?></p>
+                                        <div class="library-book-progress">
+                                            <div><span><?php esc_html_e('Chapter position', 'author-theme'); ?></span><strong><?php echo esc_html($entry['position']); ?>%</strong></div>
+                                            <progress max="100" value="<?php echo esc_attr($entry['position']); ?>" aria-label="<?php echo esc_attr(sprintf(__('Saved position in %s', 'author-theme'), get_the_title($chapter_id))); ?>"></progress>
+                                        </div>
+                                        <?php if ($entry['marked_read']) : ?><p class="library-meta"><?php esc_html_e('Marked as read', 'author-theme'); ?></p><?php endif; ?>
+                                        <a class="library-button" href="<?php echo esc_url($chapter_url); ?>"><?php esc_html_e('Continue reading', 'author-theme'); ?> <span aria-hidden="true">→</span></a>
+                                    </div>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php elseif (is_wp_error($library)) : ?>
+                        <p><?php esc_html_e('Your reading progress is temporarily unavailable.', 'author-theme'); ?></p>
                     <?php else : ?>
-                        <p><?php esc_html_e('Reading progress isn’t saved yet.', 'author-theme'); ?></p>
+                        <div class="library-empty">
+                            <span class="library-icon"><?php author_theme_library_icon('book'); ?></span>
+                            <div><h3><?php esc_html_e('Make yourself at home', 'author-theme'); ?></h3>
+                            <p><?php echo esc_html($has_data ? __('Enable Remember my place in a chapter and your story will be waiting here.', 'author-theme') : __('Reading progress is not available yet.', 'author-theme')); ?></p></div>
+                        </div>
                     <?php endif; ?>
                 </section>
-                <section>
-                    <h2><?php esc_html_e('Bookmarks', 'author-theme'); ?></h2>
-                    <p><?php esc_html_e('When bookmarking is available, your saved passages will appear here.', 'author-theme'); ?></p>
+
+                <section class="library-panel library-bookmarks" aria-labelledby="library-bookmarks-title">
+                    <div class="library-section-heading"><h2 id="library-bookmarks-title"><?php esc_html_e('Saved bookmarks', 'author-theme'); ?></h2></div>
+                    <div class="library-empty">
+                        <span class="library-icon"><?php author_theme_library_icon('bookmark'); ?></span>
+                        <div><h3><?php esc_html_e('Keep your favorite moments', 'author-theme'); ?></h3><p><?php esc_html_e('Bookmarking is coming soon.', 'author-theme'); ?></p></div>
+                    </div>
                 </section>
-                <section>
-                    <h2><?php esc_html_e('Achievements', 'author-theme'); ?></h2>
-                    <p><?php esc_html_e('Reading milestones aren’t tracked yet.', 'author-theme'); ?></p>
+
+                <section class="library-panel library-achievements" aria-labelledby="library-achievements-title">
+                    <div class="library-section-heading"><h2 id="library-achievements-title"><?php esc_html_e('Achievements', 'author-theme'); ?></h2></div>
+                    <div class="library-empty">
+                        <span class="library-icon"><?php author_theme_library_icon('award'); ?></span>
+                        <div><h3><?php esc_html_e('Every story is a journey', 'author-theme'); ?></h3><p><?php esc_html_e('Reading achievements are coming soon.', 'author-theme'); ?></p></div>
+                    </div>
                 </section>
             </div>
+            <div class="library-privacy">
+                <p><?php esc_html_e('Your reading history is private. Your display name and avatar can appear publicly on comments.', 'author-theme'); ?></p>
+                <?php if ($has_data && $library['has_progress'] && has_action('admin_post_ar_clear_progress')) : ?>
+                    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                        <input type="hidden" name="action" value="ar_clear_progress">
+                        <?php wp_nonce_field('ar_clear_progress'); ?>
+                        <button type="submit" class="library-clear"><?php esc_html_e('Clear all saved reading progress', 'author-theme'); ?></button>
+                    </form>
+                <?php endif; ?>
+            </div>
         <?php endif; ?>
-        <?php if ($books_url) : ?>
-            <a href="<?php echo esc_url($books_url); ?>"><?php esc_html_e('Browse books', 'author-theme'); ?></a>
+        <?php if ($books_url && !is_user_logged_in() && !post_password_required()) : ?>
+            <a class="library-text-link" href="<?php echo esc_url($books_url); ?>"><?php esc_html_e('Browse books', 'author-theme'); ?> →</a>
         <?php endif; ?>
     </main>
 <?php endwhile; ?>
