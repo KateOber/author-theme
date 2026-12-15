@@ -52,6 +52,10 @@ add_action('wp_enqueue_scripts', function () {
         $blog_css = 'assets/blog.css';
         wp_enqueue_style('author-theme-blog', get_theme_file_uri($blog_css), ['author-theme-books'], (string) filemtime(get_theme_file_path($blog_css)));
     }
+    if (function_exists('bbp_is_single_user') && bbp_is_single_user()) {
+        $profile_css = 'assets/discussion-profile.css';
+        wp_enqueue_style('author-theme-discussion-profile', get_theme_file_uri($profile_css), wp_style_is('bbp-default', 'registered') ? ['author-theme', 'bbp-default'] : ['author-theme'], (string) filemtime(get_theme_file_path($profile_css)));
+    }
     if ($discussion_page) {
         $discussion_css = 'assets/discussion.css';
         wp_enqueue_style('author-theme-discussion', get_theme_file_uri($discussion_css), ['author-theme-books'], (string) filemtime(get_theme_file_path($discussion_css)));

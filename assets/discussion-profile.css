@@ -1,0 +1,68 @@
+/* Keep bbPress in charge of profile content and account permissions. */
+#bbpress-forums #bbp-user-wrapper {
+    display: grid;
+    float: none;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2rem);
+    margin-block: 1.5rem;
+    overflow-wrap: anywhere;
+    color: var(--author-ink);
+    font: 1rem/1.6 Georgia, serif;
+}
+#bbpress-forums #bbp-user-wrapper::before,
+#bbpress-forums #bbp-user-wrapper::after { display: none; }
+#bbpress-forums #bbp-single-user-details,
+#bbpress-forums #bbp-user-body {
+    float: none;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    background: var(--author-surface);
+    border: 1px solid var(--author-border);
+    border-radius: .85rem;
+}
+#bbpress-forums #bbp-single-user-details #bbp-user-avatar { width: auto; margin: 0 auto 1rem; text-align: center; }
+#bbpress-forums #bbp-single-user-details #bbp-user-avatar img.avatar {
+    display: block;
+    width: 6rem;
+    height: 6rem;
+    margin: auto;
+    border-radius: 50%;
+    object-fit: cover;
+}
+#bbpress-forums #bbp-single-user-details #bbp-user-navigation li a {
+    display: block;
+    padding: .55rem .85rem;
+    border-radius: .55rem;
+    color: var(--author-accent);
+    text-decoration: none;
+    opacity: 1;
+}
+#bbpress-forums #bbp-single-user-details #bbp-user-navigation li a:hover { background: var(--author-muted); }
+#bbpress-forums #bbp-single-user-details #bbp-user-navigation li.current a,
+#bbpress-forums #bbp-user-body button[type="submit"] {
+    color: var(--author-button-text);
+    background: var(--author-accent);
+}
+#bbpress-forums #bbp-user-body button[type="submit"] {
+    border: 0;
+    border-radius: 2rem;
+    padding: .55rem 1.2rem;
+    font: inherit;
+    cursor: pointer;
+}
+#bbpress-forums #bbp-user-wrapper :focus-visible { outline: 2px solid var(--author-accent); outline-offset: 3px; }
+#bbpress-forums #bbp-user-body h2.entry-title { margin: 0 0 1rem; font-size: 1.65rem; font-weight: 500; }
+#bbpress-forums #bbp-user-body .bbp-user-section { font-size: 1rem; }
+#bbpress-forums #bbp-user-body .bbp-user-section p { margin: .6rem 0; }
+@media (max-width: 48rem) {
+    #bbpress-forums #bbp-user-wrapper { grid-template-columns: minmax(0, 1fr); }
+    #bbpress-forums #bbp-single-user-details #bbp-user-navigation ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .25rem;
+    }
+}

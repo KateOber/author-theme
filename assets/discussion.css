@@ -28,7 +28,10 @@
 .discussion-note h2 { margin: 0; font-size: 1.2rem; }
 .discussion-note ul { margin-bottom: 0; padding-inline-start: 1.15rem; }
 .discussion-member { display: flex; align-items: center; gap: .8rem; }
-.discussion-member img { border-radius: 50%; }
+.discussion-member img { flex: none; width: 3.5rem; border-radius: 50%; border: 2px solid var(--author-surface); }
+.discussion-member > div { min-width: 0; overflow-wrap: anywhere; }
+.discussion-member .books-button { margin-top: .4rem; padding: .35rem .85rem; font-size: .95rem; background: var(--author-surface); }
+.discussion-member .books-button:hover { background: var(--author-accent); color: var(--author-button-text); }
 .discussion-compose { margin-top: 2rem; }
 .discussion-compose textarea { max-width: 100%; }
 @media (min-width: 55rem) {

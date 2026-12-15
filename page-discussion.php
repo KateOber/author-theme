@@ -125,7 +125,7 @@ while (have_posts()) :
                                 <?php echo get_avatar($member->ID, 56); ?>
                                 <div>
                                     <h2><?php printf(esc_html__('Hi, %s!', 'author-theme'), esc_html($member->display_name)); ?></h2>
-                                    <a href="<?php echo esc_url(bbp_get_user_profile_url($member->ID)); ?>"><?php esc_html_e('My Profile', 'author-theme'); ?></a>
+                                    <a class="books-button" href="<?php echo esc_url(bbp_get_user_profile_url($member->ID)); ?>"><?php esc_html_e('My Profile', 'author-theme'); ?></a>
                                 </div>
                             </section>
                         <?php endif; ?>
