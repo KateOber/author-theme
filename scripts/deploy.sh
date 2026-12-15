@@ -12,7 +12,7 @@ cd "$(git rev-parse --show-toplevel)"
 target="$host:${themes_directory%/}/author-theme/"
 # Deploy only tracked WordPress theme files and assets.
 theme_files() {
-    git ls-files -z -- '*.php' '*.css' assets/ languages/ theme.json screenshot.png
+    git ls-files -z -- '*.php' '*.css' assets/ languages/ theme.json screenshot.png ':(exclude)plugins/**'
 }
 if [[ ${3:-} != --non-interactive ]]; then
     theme_files | rsync -rcni --from0 --files-from=- ./ "$target"

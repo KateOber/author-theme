@@ -1,0 +1,29 @@
+# Author Reader — foundation (0.1.0)
+
+This companion plugin is intentionally separate from the theme. It creates four versioned WordPress database tables using the site's configured prefix. Only progress is functional in phase one; bookmark/achievement/event tables are reserved for later phases and no analytics events are recorded in them yet.
+
+## Install and configure
+
+1. Test on a staging copy and back up the database. Copy or ZIP **this `author-reader` directory** and install it under `wp-content/plugins/author-reader/` (Plugins → Add New Plugin → Upload Plugin if using a ZIP). Activate it in the site's Plugins screen. Network activation is not supported.
+2. Install the matching author-theme changes. The existing theme-only deployment excludes the plugin directory and does not install or activate it. If the plugin is inactive, the theme still works.
+3. Enable Remember my place on a public chapter. Guests save locally in the browser; signed-in readers sync with WordPress. Automatic position is approximate; Mark as read is explicitly reader-reported. The browser stores a saving preference per account/browser; turning saving off stops new writes, and My Library can clear server history. Clearing browser site data removes guest data. No new guest analytics identifiers are created.
+4. Exclude authenticated chapter pages, /my-library/, and /wp-json/author-reader/v1/* from any page/CDN cache. Ensure WP's logged-in cookies bypass caching. Never serve cached REST nonces or personal pages to other users.
+5. Protected, draft, private and hidden non-preview chapters and protected parent books are not tracked. External-book public previews are tracked as chapters, not completed books. No book completion is inferred.
+6. Review the suggested privacy policy text in Settings → Privacy, including the separate analytics consent policy. Progress is saved until erased or the account is deleted. Use WordPress Tools → Export/Erase Personal Data for progress. Keep a backup before uninstalling; deactivation intentionally preserves data. Review a retention schedule before enabling future analytics event collection.
+
+## GA4 (separate, requires site and Google access)
+
+In WordPress Plugins, install and activate Site Kit by Google. Connect the site using the Google account that owns the GA4 property. Connect Analytics in Site Kit → Settings → Connect More Services; create or select the web property/data stream for the site's real URL. Check for an existing Google tag before enabling Site Kit's tag to avoid duplicates. Configure consent and logged-in/admin exclusion as appropriate, then verify a consented, signed-out test visit in GA4 Realtime. Do not send personal reading progress, WP user IDs, names, emails, or manuscript text to Google. This plugin does not inject a Google tag or send GA events.
+
+## Staging test checklist
+
+- Activate, verify four tables, reactivate and verify data retained.
+- Guest: public chapter accessible without registration; no progress before opt-in; enable, scroll, reload, resume; disable and clear local data.
+- Logged-in: save and check My Library; sign in on a second device, use Resume; verify another user cannot access or mutate the first account's data.
+- REST: unauthenticated or invalid nonce denied; out-of-range payload rejected; private/draft/password/non-preview chapters denied; no client-supplied user ID honored.
+- Mobile: controls and resume remain accessible; comments/navigation still work; hidden tabs do not accrue active time; mark as read is distinct from scroll depth.
+- Clear progress, export/erase personal data and delete a test account.
+- Confirm site caches don't expose private responses or stale nonces; check browser console, PHP error logs and DB permissions.
+- Verify GA Realtime separately after consent and setup.
+
+Limitations: active seconds and scroll position are estimates, not verified reading. Concurrent devices use last received position, and a failed/unloaded network request may lose the latest save. Position can shift after manuscript edits. No guest-to-account import, public profiles, bookmark/achievement engine, or custom analytics dashboard in this release.

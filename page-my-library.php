@@ -42,7 +42,11 @@ while (have_posts()) :
             <div class="library-shelves">
                 <section>
                     <h2><?php esc_html_e('Continue reading', 'author-theme'); ?></h2>
-                    <p><?php esc_html_e('Reading progress isn’t saved yet.', 'author-theme'); ?></p>
+                    <?php if (has_action('author_reader_library')) : ?>
+                        <?php do_action('author_reader_library'); ?>
+                    <?php else : ?>
+                        <p><?php esc_html_e('Reading progress isn’t saved yet.', 'author-theme'); ?></p>
+                    <?php endif; ?>
                 </section>
                 <section>
                     <h2><?php esc_html_e('Bookmarks', 'author-theme'); ?></h2>
