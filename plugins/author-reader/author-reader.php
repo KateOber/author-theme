@@ -1,14 +1,15 @@
 <?php
 /**
  * Plugin Name: Author Reader
- * Description: Private reading progress and chapter bookmarks for the Author Theme.
- * Version: 0.2.0
+ * Description: Private reading progress, chapter bookmarks and achievements for the Author Theme.
+ * Version: 0.3.0
  * Requires PHP: 7.4
  * Text Domain: author-reader
  */
 defined('ABSPATH') || exit;
-define('AR_VERSION', '0.2.0');
+define('AR_VERSION', '0.3.0');
 require_once __DIR__ . '/bookmarks.php';
+require_once __DIR__ . '/achievements.php';
 define('AR_SCHEMA_VERSION', '1');
 
 function ar_tables() {
@@ -152,6 +153,7 @@ function ar_progress_save($request) {
     if (false === $result) {
         return new WP_Error('ar_save_failed', __('Reading progress could not be saved.', 'author-reader'), ['status' => 503]);
     }
+    if ($mark_read) ar_evaluate_achievements(get_current_user_id());
     return ar_progress_get($request);
 }
 add_action('rest_api_init', function () {
@@ -322,7 +324,21 @@ add_filter('wp_privacy_personal_data_exporters', function ($exporters) {
                     ],
                 ];
             }
-            return ['data' => $items, 'done' => count($rows) < 100 && count($marks) < 100];
+            $awards = $wpdb->get_results($wpdb->prepare(
+                "SELECT achievement_key,unlocked_at FROM {$t['achievements']} WHERE user_id=%d ORDER BY achievement_key LIMIT 100 OFFSET %d",
+                $user->ID, max(0, ((int) $page - 1) * 100)
+            ), ARRAY_A);
+            foreach ($awards as $award) {
+                $items[] = [
+                    'group_id' => 'author-reader-achievements', 'group_label' => __('Reading achievements', 'author-reader'),
+                    'item_id' => 'achievement-' . $award['achievement_key'],
+                    'data' => [
+                        ['name' => __('Achievement', 'author-reader'), 'value' => $award['achievement_key']],
+                        ['name' => __('Unlocked (UTC)', 'author-reader'), 'value' => $award['unlocked_at']],
+                    ],
+                ];
+            }
+            return ['data' => $items, 'done' => count($rows) < 100 && count($marks) < 100 && count($awards) < 100];
         },
     ];
     return $exporters;
@@ -352,7 +368,7 @@ add_filter('wp_privacy_personal_data_erasers', function ($erasers) {
 add_action('admin_init', function () {
     if (function_exists('wp_add_privacy_policy_content')) {
         wp_add_privacy_policy_content(__('Author Reader', 'author-reader'), esc_html__(
-            'Readers can opt in to remembering their reading position. Guest progress is stored in their browser. Signed-in progress, approximate active reading time and manual completion are stored with their account until cleared. Signed-in readers can independently save chapter bookmarks until removed in My Library or erased. These records are not sent to Google Analytics. Readers can clear saved progress from My Library or request a WordPress personal data export or erasure.', 'author-reader'
+            'Readers can opt in to remembering their reading position. Guest progress is stored in their browser. Signed-in progress, approximate active reading time and manual completion are stored with their account until cleared. Signed-in readers can independently save chapter bookmarks until removed in My Library or erased. Achievements are unlocked from saved reading and bookmark milestones and retained until personal data is erased or the account is deleted. These records are not sent to Google Analytics. Readers can clear saved progress from My Library or request a WordPress personal data export or erasure.', 'author-reader'
         ));
     }
 });

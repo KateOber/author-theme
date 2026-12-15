@@ -111,3 +111,32 @@
 .library-bookmark-list .library-actions { margin-top: .7rem; }
 .library-bookmark-list button { cursor: pointer; }
 .library-bookmarks [data-bookmark-status]:not(:empty) { margin-bottom: 1rem; color: var(--author-accent); }
+
+.library-achievements { grid-column: 1 / -1; }
+.library-achievement-summary { font: .85rem/1.4 system-ui,sans-serif; }
+.library-achievement-grid {
+    list-style: none; padding: 0; margin: 1rem 0 0;
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem;
+}
+.library-achievement {
+    min-width: 0; padding: .9rem .55rem; border: 1px solid var(--author-border);
+    border-radius: .65rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: .3rem;
+    background: var(--author-paper); color: var(--author-ink);
+}
+.library-achievement.is-unlocked { background: var(--author-surface); border-color: var(--author-accent); }
+.library-medal { width: 4.1rem; color: var(--author-ink); }
+.library-medal svg { width: 100%; height: auto; display: block; }
+.medal-disc { fill: var(--author-muted); stroke: var(--author-border); }
+.medal-ribbon { fill: var(--author-border); }
+.library-achievement.is-unlocked .library-medal { color: var(--author-button-text); }
+.library-achievement.is-unlocked .medal-disc { fill: var(--author-accent); stroke: var(--author-accent); }
+.library-achievement.is-unlocked .medal-ribbon { fill: var(--author-highlight); }
+.library-achievement h3 { font: 600 .9rem/1.3 system-ui,sans-serif; }
+.library-achievement p { margin: 0; font: .75rem/1.45 system-ui,sans-serif; }
+.library-achievement-state { margin-top: auto; padding-top: .25rem; font: 600 .69rem/1.4 system-ui,sans-serif; }
+.library-achievement progress {
+    display: block; width: min(100%,6rem); height: .35rem; margin: .35rem auto 0;
+    accent-color: var(--author-accent); border: 0; border-radius: 1rem; overflow: hidden;
+}
+@media (min-width: 48rem) { .library-achievement-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (min-width: 66rem) { .library-achievement-grid { grid-template-columns: repeat(6,minmax(0,1fr)); } }

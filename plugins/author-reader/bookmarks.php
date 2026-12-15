@@ -31,6 +31,7 @@ function ar_set_bookmark($request) {
     if (false === $result) {
         return new WP_Error('ar_bookmark_failed', __('Bookmark could not be updated.', 'author-reader'), ['status' => 503]);
     }
+    if ($saved) ar_evaluate_achievements($user);
     return rest_ensure_response(['saved' => $saved]);
 }
 

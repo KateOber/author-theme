@@ -27,6 +27,8 @@ while (have_posts()) :
             $reader = wp_get_current_user();
             $library = author_theme_library_data();
             $has_data = is_array($library);
+            $achievements = function_exists('ar_library_achievements') ? ar_library_achievements() : null;
+            $earned = is_array($achievements) ? count(array_filter($achievements, static function ($badge) { return !empty($badge['unlocked_at']); })) : null;
             $avatar = get_avatar($reader, 96, '', '', ['force_display' => false]);
             ?>
             <section class="library-panel library-profile" aria-label="<?php esc_attr_e('Your profile', 'author-theme'); ?>">
@@ -62,7 +64,7 @@ while (have_posts()) :
                     <span class="library-stat-label"><?php esc_html_e('Books started', 'author-theme'); ?></span>
                 </div>
                 <div class="library-stat">
-                    <span class="library-stat-value">—</span>
+                    <span class="library-stat-value"><?php echo $earned !== null ? esc_html(number_format_i18n($earned)) : '—'; ?></span>
                     <span class="library-stat-label"><?php esc_html_e('Achievements', 'author-theme'); ?></span>
                 </div>
             </div>
@@ -143,10 +145,33 @@ while (have_posts()) :
 
                 <section class="library-panel library-achievements" aria-labelledby="library-achievements-title">
                     <div class="library-section-heading"><h2 id="library-achievements-title"><?php esc_html_e('Achievements', 'author-theme'); ?></h2></div>
-                    <div class="library-empty">
-                        <span class="library-icon"><?php author_theme_library_icon('award'); ?></span>
-                        <div><h3><?php esc_html_e('Every story is a journey', 'author-theme'); ?></h3><p><?php esc_html_e('Reading achievements are coming soon.', 'author-theme'); ?></p></div>
-                    </div>
+                    <?php if (is_array($achievements)) : ?>
+                        <p class="library-achievement-summary"><?php echo esc_html(sprintf(__('%1$s of %2$s unlocked', 'author-theme'), number_format_i18n($earned), number_format_i18n(count($achievements)))); ?></p>
+                        <ul class="library-achievement-grid">
+                            <?php foreach ($achievements as $badge) :
+                                $unlocked = !empty($badge['unlocked_at']);
+                                ?>
+                                <li class="library-achievement<?php echo $unlocked ? ' is-unlocked' : ' is-locked'; ?>">
+                                    <div class="library-medal" aria-hidden="true">
+                                        <?php get_template_part('template-parts/reader-medal', null, ['icon' => $badge['icon']]); ?>
+                                    </div>
+                                    <h3><?php echo esc_html($badge['title']); ?></h3>
+                                    <p><?php echo esc_html($badge['description']); ?></p>
+                                    <?php if ($unlocked) : ?>
+                                        <span class="library-achievement-state"><?php echo esc_html(sprintf(__('Unlocked %s', 'author-theme'), wp_date(get_option('date_format'), strtotime($badge['unlocked_at'] . ' UTC')))); ?></span>
+                                    <?php else : ?>
+                                        <progress max="<?php echo esc_attr($badge['target']); ?>" value="<?php echo esc_attr($badge['progress']); ?>" aria-label="<?php echo esc_attr(sprintf(__('Progress toward %s', 'author-theme'), $badge['title'])); ?>"></progress>
+                                        <span class="library-achievement-state"><?php echo esc_html(sprintf(__('%1$s / %2$s · Locked', 'author-theme'), $badge['progress'], $badge['target'])); ?></span>
+                                    <?php endif; ?>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php else : ?>
+                        <div class="library-empty">
+                            <span class="library-icon"><?php author_theme_library_icon('award'); ?></span>
+                            <div><h3><?php esc_html_e('Every story is a journey', 'author-theme'); ?></h3><p><?php esc_html_e('Reading achievements are not available right now.', 'author-theme'); ?></p></div>
+                        </div>
+                    <?php endif; ?>
                 </section>
             </div>
             <div class="library-privacy">
