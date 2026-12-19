@@ -1,4 +1,4 @@
-# Author Reader — reader achievements (0.3.0)
+# Author Reader — reader registration security (0.4.0)
 
 This companion plugin is intentionally separate from the theme. It creates four versioned WordPress database tables using the site's configured prefix. Progress, chapter bookmarks and achievements are active. The event table is reserved for later analytics and no analytics events are recorded in it yet.
 
@@ -39,3 +39,25 @@ Replace the complete installed author-reader directory (including assets/progres
 ## Updating to 0.3.0
 
 Replace the complete installed plugin directory or upload its ZIP and choose Replace current with uploaded. Include achievements.php. No schema change is required. Existing accounts unlock eligible awards upon visiting My Library; new awards are evaluated when marking a chapter read or saving a bookmark. Awards remain after removing bookmarks or clearing progress. WordPress personal data erasure and account deletion remove awards. The original milestone time before an upgrade is not known; backfilled awards use the evaluation date. Test 1/5/10/25 distinct marked-read chapters, duplicate requests, 1/5 currently saved chapter bookmarks, account isolation, existing-user backfill, and export/erasure. Book completion and custom per-book badges are deliberately deferred.
+
+
+## Updating to 0.4.0 — registration security
+
+Replace the complete plugin directory or upload the 0.4.0 ZIP and choose Replace current with uploaded. Do not uninstall or remove the existing reader tables. There is no reader table migration. The registration module is designed for single-site WordPress (6.1+ recommended for delaying administrator notifications); it does not operate on multisite.
+
+- Keep Settings → General → Membership enabled and **New User Default Role = Subscriber**. Registration is refused if either setting is unsafe.
+- Public registration uses WordPress core's `register_new_user()` flow. My Library, chapter comments and bbPress's stock registration form use the native registration path. The module does not cover unrelated third-party plugins that directly insert accounts; audit any additional signup providers before enabling them.
+- Five registration submissions per 15-minute fixed window per network peer; counters use atomic database increments, no autoload and no raw IP storage. The counter uses REMOTE_ADDR only. If deployed behind a reverse proxy, ensure the web server restores the trusted client address; shared IPs can share a limit.
+- The normal emailed password setup link verifies ownership. New self-registered users cannot log in until they complete password setup; a reader can request a replacement via Lost your password? before the 48-hour deadline. Administrator-created and pre-existing accounts are unaffected. New user administrator notices are delayed until activation on WordPress versions supporting the notification filter.
+- An hourly WP-Cron job removes expired, unverified subscriber accounts from this release, but skips accounts with elevated roles/capabilities or owned posts/comments. The two pre-existing suspicious registrations must be reviewed/deleted manually. Cleanup depends on WP-Cron running; configure a real scheduled cron for low-traffic sites if needed.
+
+### Cloudflare Turnstile (required to enable challenge validation)
+
+1. Open the Cloudflare dashboard → Turnstile → Add widget. Create a Managed widget for the actual login hostname (e.g. the site's domain; add www only if it is genuinely used). No DNS transfer is needed.
+2. Open WordPress → Settings → Reader registration. Paste the site and secret keys and enable the Cloudflare checkbox. Keep the secret out of Git, chat and client-side code.
+3. Save. The public registration form displays a Turnstile widget. Registration requests without a valid, single-use Siteverify token for the expected hostname and registration action are rejected, including when Cloudflare is unavailable. Login and password reset are intentionally not challenged.
+4. Use a private browser to test a fresh signup, email delivery, password setup, login, My Library/bookmarks, and discussion. Confirm the account status in Users → All Users. Test invalid, missing and reused Turnstile tokens, five submissions in the same window, and an administrator login.
+5. Exclude login/registration and reader account pages from page caches. Do not disable the plugin to resolve a Turnstile configuration issue: uncheck just the Turnstile setting while correcting keys (or temporarily disable public registration in General settings).
+6. Test WP-Cron cleanup with a synthetic expired pending subscriber, an existing subscriber, and an activated account. Only the expired pending account should be deleted. Review Settings → Privacy for the registration-security disclosure. WordPress must be able to send the setup email; confirm delivery before public promotion.
+
+The registration rate limiter and email activation/cleanup start upon installing this version. Turnstile starts only after you supply keys and explicitly enable it. Temporary-email providers can still receive valid activation links; Turnstile and rate limits reduce automated signups, not eliminate all spam.
