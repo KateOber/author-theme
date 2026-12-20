@@ -1,4 +1,4 @@
-# Author Reader — reader registration security (0.4.0)
+# Author Reader — reader registration security (0.4.1)
 
 This companion plugin is intentionally separate from the theme. It creates four versioned WordPress database tables using the site's configured prefix. Progress, chapter bookmarks and achievements are active. The event table is reserved for later analytics and no analytics events are recorded in it yet.
 
@@ -61,3 +61,11 @@ Replace the complete plugin directory or upload the 0.4.0 ZIP and choose Replace
 6. Test WP-Cron cleanup with a synthetic expired pending subscriber, an existing subscriber, and an activated account. Only the expired pending account should be deleted. Review Settings → Privacy for the registration-security disclosure. WordPress must be able to send the setup email; confirm delivery before public promotion.
 
 The registration rate limiter and email activation/cleanup start upon installing this version. Turnstile starts only after you supply keys and explicitly enable it. Temporary-email providers can still receive valid activation links; Turnstile and rate limits reduce automated signups, not eliminate all spam.
+
+## Updating to 0.4.1 — username moderation
+
+Replace the complete installed plugin directory or upload the 0.4.1 ZIP and choose Replace current with uploaded. No new database tables or key changes are required.
+
+Public registration now rejects a finite list of offensive English usernames and known compounds, including common capitalization, numeric suffixes, separators and simple character substitutions. The check is server-side, runs on the same WordPress registration hook as the existing protection, and displays a neutral validation error without consuming a Turnstile token. It does not inspect comments, emails, chapter text or real-name fields. Existing usernames and editable display names are not changed. Sites may extend the default list with the `ar_reg_blocked_username_words` WordPress filter (return an array of lower-case words or compounds).
+
+Test rejected examples: `fuck`, `FUCK123`, `f.u.c.k`, `reader_f_u_c_k`, `fuckyou`, `sh1t123`, `a55hole`, `fuuuck`. Test allowed examples: `Scunthorpe`, `Cassandra`, `Dickson`, `Hancock`, `Assassin`, `reader123`, `Zoe_Writes`. A finite word list cannot catch every possible language, invented spelling or concatenation. Continue to use Turnstile and email activation.

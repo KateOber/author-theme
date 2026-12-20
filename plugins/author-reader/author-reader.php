@@ -2,12 +2,12 @@
 /**
  * Plugin Name: Author Reader
  * Description: Private reading progress, chapter bookmarks and achievements for the Author Theme.
- * Version: 0.4.0
+ * Version: 0.4.1
  * Requires PHP: 7.4
  * Text Domain: author-reader
  */
 defined('ABSPATH') || exit;
-define('AR_VERSION', '0.4.0');
+define('AR_VERSION', '0.4.1');
 require_once __DIR__ . '/bookmarks.php';
 require_once __DIR__ . '/achievements.php';
 if (!is_multisite()) {

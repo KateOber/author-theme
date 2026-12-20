@@ -107,7 +107,66 @@ function ar_reg_verify_turnstile($token, $settings) {
     return in_array(strtolower($result['hostname']), $hosts, true);
 }
 
-function ar_reg_validate($errors) {
+/**
+ * Moderate public username choices, not names in profile fields or prose.
+ * Compare complete normalized words and known offensive compounds, not
+ * arbitrary substrings (e.g. Scunthorpe, Dickson and Cassandra are valid).
+ */
+function ar_reg_username_is_blocked($username) {
+    $blocked = apply_filters('ar_reg_blocked_username_words', [
+        'fuck', 'fucks', 'fucked', 'fucking', 'fucker', 'fuckers',
+        'fuckyou', 'fuckoff', 'fuckme', 'fuckface', 'fuckhead', 'fuckboy',
+        'fuckgirl', 'fuckwit', 'motherfuck', 'motherfucker', 'motherfuckers',
+        'motherfucking', 'fck', 'fuk', 'fuq', 'fukk', 'fuuck',
+        'shit', 'shits', 'shitty', 'shite', 'shithead', 'shitface', 'sht',
+        'bullshit', 'dipshit', 'holyshit', 'asshole', 'assholes', 'asshat',
+        'dumbass', 'jackass', 'bitch', 'bitches', 'bitchy', 'sonofabitch',
+        'cunt', 'cunts', 'cunty', 'dickhead', 'dickface', 'cocksucker',
+        'cocksuckers', 'whore', 'whores', 'slut', 'sluts', 'slutty',
+        'pussy', 'pussies', 'bastard', 'bastards', 'twat', 'twats',
+        'wanker', 'wankers', 'faggot', 'faggots', 'nigger', 'niggers',
+        'nigga', 'niggas', 'retard', 'retarded',
+    ]);
+    $blocked = array_fill_keys(array_map('strtolower', (array) $blocked), true);
+
+    // The core registration hook supplies WordPress's sanitized username.
+    // Preserve word boundaries from separators and CamelCase before folding.
+    $separated = preg_replace('/(?<=[a-z])(?=[A-Z])/', ' ', $username);
+    $lower = strtolower($username);
+    $leet = ['0' => 'o', '1' => 'i', '3' => 'e', '4' => 'a', '5' => 's',
+        '7' => 't', '8' => 'b', '@' => 'a'];
+    $candidates = [];
+    foreach ([$lower, strtolower($separated), strtr($lower, ['@' => 'a'])] as $form) {
+        $parts = preg_split('/[^a-z0-9]+/', $form, -1, PREG_SPLIT_NO_EMPTY);
+        $candidates = array_merge($candidates, $parts, [implode('', $parts)]);
+        // Join adjacent single-character chunks (e.g. f.u.c.k in a longer name).
+        $run = '';
+        foreach (array_merge($parts, ['']) as $part) {
+            if (strlen($part) === 1) {
+                $run .= $part;
+            } else {
+                if ($run !== '') {
+                    $candidates[] = $run;
+                    $run = '';
+                }
+            }
+        }
+    }
+    // Numerals can also separate complete words, such as reader123fuck.
+    $candidates = array_merge($candidates, preg_split('/[^a-z]+/', $lower, -1, PREG_SPLIT_NO_EMPTY));
+    foreach (array_unique($candidates) as $candidate) {
+        $candidate = preg_replace('/^[0-9]+|[0-9]+$/', '', $candidate);
+        foreach ([$candidate, strtr($candidate, $leet)] as $variant) {
+            $shortened = preg_replace('/([a-z])\1{2,}/', '$1', $variant);
+            if (isset($blocked[$variant]) || isset($blocked[$shortened])) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+function ar_reg_validate($errors, $username) {
     if (!get_option('users_can_register') || 'subscriber' !== get_option('default_role')) {
         $errors->add('ar_registration_unavailable', __('Public reader registration is temporarily unavailable.', 'author-reader'));
         return $errors;
@@ -119,6 +178,9 @@ function ar_reg_validate($errors) {
     if (isset($_POST['ar_reg_company']) && '' !== $_POST['ar_reg_company']) {
         $errors->add('ar_registration_spam', __('We could not complete registration. Please try again.', 'author-reader'));
         return $errors;
+    }
+    if (ar_reg_username_is_blocked($username)) {
+        $errors->add('ar_registration_username', __('Please choose a username that does not contain offensive language.', 'author-reader'));
     }
     // Do not consume a single-use challenge token if WordPress already rejected the form.
     if ($errors->has_errors()) {
@@ -134,7 +196,7 @@ function ar_reg_validate($errors) {
     }
     return $errors;
 }
-add_filter('registration_errors', 'ar_reg_validate', 99);
+add_filter('registration_errors', 'ar_reg_validate', 99, 2);
 
 // This hook is specific to public register_new_user(), not administrator-created users.
 // WordPress sends its normal password setup link after this hook.
