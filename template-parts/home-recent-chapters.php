@@ -17,13 +17,18 @@ $books_url = get_post_type_archive_link('book');
             }
             ?>
             <li>
-                <span class="author-home-recent-book"><?php echo esc_html(get_the_title($parent)); ?></span>
-                <a href="<?php echo esc_url(get_permalink($chapter)); ?>"><?php echo esc_html(get_the_title($chapter)); ?></a>
-                <time datetime="<?php echo esc_attr(get_the_date('c', $chapter)); ?>"><?php echo esc_html(get_the_date('', $chapter)); ?></time>
+                <a class="author-home-chapter-row" href="<?php echo esc_url(get_permalink($chapter)); ?>">
+                    <span class="author-home-chapter-copy">
+                        <span class="author-home-recent-book"><?php echo esc_html(get_the_title($parent)); ?></span>
+                        <span class="author-home-chapter-title"><?php echo esc_html(get_the_title($chapter)); ?></span>
+                        <time datetime="<?php echo esc_attr(get_the_date('c', $chapter)); ?>"><?php echo esc_html(get_the_date('', $chapter)); ?></time>
+                    </span>
+                    <span class="author-home-arrow" aria-hidden="true">→</span>
+                </a>
             </li>
         <?php endforeach; ?>
     </ul>
     <?php if ($books_url) : ?>
-        <a href="<?php echo esc_url($books_url); ?>"><?php esc_html_e('Browse All Books', 'author-theme'); ?> →</a>
+        <a class="author-home-text-link" href="<?php echo esc_url($books_url); ?>"><?php esc_html_e('Browse All Books', 'author-theme'); ?> →</a>
     <?php endif; ?>
 </section>
