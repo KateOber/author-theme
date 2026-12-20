@@ -47,6 +47,7 @@ $blog_page = (int) get_option('page_for_posts');
             $external = author_theme_book_is_external($featured->ID);
             $purchase_url = author_theme_ebook_url($featured->ID);
             $chapters = array_values(array_filter(author_theme_book_chapters($featured->ID), static function ($chapter) { return !$chapter->post_password; }));
+            $primary_url = !$external && $chapters ? get_permalink($chapters[0]) : $book_url;
             ?>
             <section class="author-home-feature<?php echo has_post_thumbnail($featured) ? ' has-cover' : ''; ?><?php echo $recent_chapters ? ' has-chapters' : ''; ?>" aria-labelledby="author-home-book">
                 <?php if (has_post_thumbnail($featured)) : ?>
@@ -60,7 +61,7 @@ $blog_page = (int) get_option('page_for_posts');
                     <?php $summary = author_theme_home_summary($featured, 55); ?>
                     <?php if ($summary) : ?><p><?php echo esc_html($summary); ?></p><?php endif; ?>
                     <div class="author-home-actions">
-                        <a class="author-home-button" href="<?php echo esc_url($book_url); ?>"><?php echo esc_html($external ? __('View Book / Preview', 'author-theme') : ($chapters ? __('Read the Novel', 'author-theme') : __('View Book', 'author-theme'))); ?> →</a>
+                        <a class="author-home-button" href="<?php echo esc_url($primary_url); ?>"><?php echo esc_html($external ? __('View Book / Preview', 'author-theme') : ($chapters ? __('Read the Novel', 'author-theme') : __('View Book', 'author-theme'))); ?> →</a>
                         <?php if ($external && $purchase_url) : ?><a class="author-home-button is-outline" href="<?php echo esc_url($purchase_url); ?>"><?php esc_html_e('Buy the Book', 'author-theme'); ?></a><?php endif; ?>
                         <?php if ($chapters) : ?><a class="author-home-button is-outline" href="<?php echo esc_url($book_url . '#chapters'); ?>"><?php echo esc_html($external ? __('Preview Chapters', 'author-theme') : __('Chapter List', 'author-theme')); ?></a><?php endif; ?>
                     </div>
