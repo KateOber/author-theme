@@ -1,4 +1,4 @@
-# Author Reader — reader registration security (0.4.1)
+# Author Reader — reader registration security and email branding (0.4.2)
 
 This companion plugin is intentionally separate from the theme. It creates four versioned WordPress database tables using the site's configured prefix. Progress, chapter bookmarks and achievements are active. The event table is reserved for later analytics and no analytics events are recorded in it yet.
 
@@ -69,3 +69,11 @@ Replace the complete installed plugin directory or upload the 0.4.1 ZIP and choo
 Public registration now rejects a finite list of offensive English usernames and known compounds, including common capitalization, numeric suffixes, separators and simple character substitutions. The check is server-side, runs on the same WordPress registration hook as the existing protection, and displays a neutral validation error without consuming a Turnstile token. It does not inspect comments, emails, chapter text or real-name fields. Existing usernames and editable display names are not changed. Sites may extend the default list with the `ar_reg_blocked_username_words` WordPress filter (return an array of lower-case words or compounds).
 
 Test rejected examples: `fuck`, `FUCK123`, `f.u.c.k`, `reader_f_u_c_k`, `fuckyou`, `sh1t123`, `a55hole`, `fuuuck`. Test allowed examples: `Scunthorpe`, `Cassandra`, `Dickson`, `Hancock`, `Assassin`, `reader123`, `Zoe_Writes`. A finite word list cannot catch every possible language, invented spelling or concatenation. Continue to use Turnstile and email activation.
+
+## Updating to 0.4.2 — branded reader emails
+
+Replace the complete plugin directory or upload the 0.4.2 ZIP and choose Replace current with uploaded. No reader data migration or new Turnstile keys are required.
+
+The plugin now styles reader account activation, subscriber password setup, and password-reset messages as responsive HTML emails. Branding is enabled by default, uses the WordPress site title and custom logo when available, and starts with a dark green accent. The new Settings → Reader emails page allows you to change the author/brand name, accent hex color, optional HTTPS logo URL and logo visibility, disable branded messages, and preview both email layouts with a dummy link.
+
+The template reuses the exact existing WordPress login link only when it can identify a matching local password setup/reset URL; it does not generate a second password key, change the recipient, change the mail sender or SMTP configuration, or modify administrative security emails. If the expected URL is not found (e.g. another plugin substitutes its own reset system), the original message is returned. This is not a newsletter system; chapter subscriptions are a separate feature. Test a new reader registration, an expired pending user's behavior, and a reset for an already activated subscriber; verify email appearance and actual link behavior on mobile and desktop. If another email-customization or SMTP plugin overrides messages, disable conflicting templates or disable branding in Settings → Reader emails. Confirm a reader can activate and sign in before promoting the site.
