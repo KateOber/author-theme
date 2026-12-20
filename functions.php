@@ -11,6 +11,7 @@ require_once get_theme_file_path('inc/book-world.php');
 require_once get_theme_file_path('inc/gallery.php');
 require_once get_theme_file_path('inc/shop.php');
 require_once get_theme_file_path('inc/chapter-discussion.php');
+require_once get_theme_file_path('inc/error-pages.php');
 
 add_action('after_setup_theme', function () {
     load_theme_textdomain('author-theme', get_template_directory() . '/languages');
@@ -64,6 +65,12 @@ add_action('wp_enqueue_scripts', function () {
         $reader_css = 'assets/chapter-reader.css';
         wp_enqueue_style('author-theme-chapter-reader', get_theme_file_uri($reader_css), ['author-theme'], (string) filemtime(get_theme_file_path($reader_css)));
     }
+    if (is_404()) {
+        $error_css = 'assets/error-pages.css';
+        $error_script = 'assets/error-pages.js';
+        wp_enqueue_style('author-theme-error-pages', get_theme_file_uri($error_css), ['author-theme'], (string) filemtime(get_theme_file_path($error_css)));
+        wp_enqueue_script('author-theme-error-pages', get_theme_file_uri($error_script), [], (string) filemtime(get_theme_file_path($error_script)), true);
+    }
     if (is_singular('chapter')) {
         $discussion_script = 'assets/chapter-discussion.js';
         wp_enqueue_script('author-theme-chapter-discussion', get_theme_file_uri($discussion_script), [], (string) filemtime(get_theme_file_path($discussion_script)), true);
@@ -86,3 +93,4 @@ add_action('wp_enqueue_scripts', function () {
         wp_enqueue_style('author-theme-library', get_theme_file_uri($css), ['author-theme'], (string) filemtime(get_theme_file_path($css)));
     }
 });
+

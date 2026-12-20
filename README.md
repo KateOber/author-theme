@@ -54,3 +54,12 @@ Guests see sign-in and a link to the book archive. To offer sign-up on a single 
 Exclude the library URL (including query strings) from full-page and CDN caches and bypass caches for signed-in users. The theme sends private, no-store headers when WordPress handles the request.
 
 Before release, sign in from the library as a subscriber and check the return URL, profile editor and updated name. Sign out and revisit the page in a private window and as a second subscriber to check account isolation. Verify chapter sign-in still returns to the selected discussion and logged-out reading still works.
+
+## 404 and maintenance pages
+
+The dedicated 404 page offers Home, Books, browser Back (when available), search, and a random public chapter. Random selection excludes password-protected content, chapters without a published parent book, and non-preview chapters from preview-only books.
+
+Open **Appearance → Maintenance** to edit, preview, enable or disable the maintenance page. Visitors receive a no-cache HTTP 503 response with a one-hour Retry-After header. Logged-in administrators, WordPress administration, AJAX, cron, REST, XML-RPC and WP-CLI are exempt so the site remains manageable. The page uses the current logo, appearance palette and social links; configure Wattpad and other destinations in the theme’s existing social settings. An admin notice and toolbar item remain visible while maintenance mode is on.
+
+This controlled maintenance page is for planned site downtime. It does not replace WordPress core's very early temporary page during plugin, theme or core updates, because that page is generated before the active theme loads.
+
