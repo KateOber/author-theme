@@ -27,7 +27,7 @@ Text Domain: author-theme
 body { margin: 0; font: 1.125rem/1.65 Georgia, serif; }
 a { color: var(--author-accent); text-underline-offset: .18em; }
 img { max-width: 100%; height: auto; }
-.site-footer, main { max-width: 72rem; margin: auto; padding: 1.25rem clamp(1rem, 4vw, 3rem); }
+main { max-width: 72rem; margin: auto; padding: 1.25rem clamp(1rem, 4vw, 3rem); }
 .reader { max-width: 68ch; margin-inline: auto; }
 .reader h1 { line-height: 1.15; }
 .chapter-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 3rem; }
@@ -171,7 +171,45 @@ img { max-width: 100%; height: auto; }
     .site-menu .sub-menu .sub-menu { inset-inline-start: 100%; top: 0; }
 }
 
-.site-footer { text-align: center; }
+.site-footer {
+    position: relative;
+    margin-top: clamp(2rem, 5vw, 4rem);
+    background: var(--author-accent);
+    color: var(--author-button-text);
+}
+.site-footer::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: .3rem;
+    background: var(--author-highlight);
+    content: '';
+}
+.site-footer-inner { width: min(100% - 2.5rem, 76rem); margin-inline: auto; padding-block: clamp(2.2rem, 5vw, 3.8rem) 1.2rem; }
+.site-footer-main { display: grid; gap: 2rem; }
+.site-footer-brand { max-width: 30rem; }
+.site-footer-name {
+    color: inherit;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-style: italic;
+    line-height: 1.1;
+    text-decoration: none;
+}
+.site-footer-brand p { max-width: 28ch; margin: .7rem 0 0; font-size: .98rem; line-height: 1.55; opacity: .82; }
+.site-footer h2 {
+    margin: 0 0 .75rem;
+    color: inherit;
+    font-family: system-ui, sans-serif;
+    font-size: .72rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+}
+.site-footer a { color: inherit; }
+.site-footer-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.site-footer-menu a { display: inline-block; padding-block: .15rem; text-decoration: none; }
+.site-footer-menu a:is(:hover, :focus-visible) { text-decoration: underline; }
+.site-footer-connect > p { margin: 0; opacity: .82; }
 .author-social-links {
     display: flex;
     flex-wrap: wrap;
@@ -199,12 +237,43 @@ img { max-width: 100%; height: auto; }
 .author-social-instagram .author-social-icon { color: #923b71; }
 .author-social-goodreads .author-social-icon { color: #69462d; }
 
-.site-footer-shop {
+.site-footer .author-social-links { justify-content: flex-start; gap: .55rem 1rem; margin: 0 0 1.15rem; }
+.site-footer .author-social-links a { flex-direction: row; min-width: 0; padding: .15rem 0; color: inherit; font-size: .9rem; }
+.site-footer .author-social-icon,
+.site-footer .author-social-wattpad .author-social-icon,
+.site-footer .author-social-instagram .author-social-icon,
+.site-footer .author-social-goodreads .author-social-icon { width: 1.4rem; height: 1.4rem; color: currentColor; }
+.site-footer .author-social-links a:focus-visible { outline-color: currentColor; }
+.site-footer-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.site-footer-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.4rem;
+    padding: .35rem .9rem;
+    border: 1px solid currentColor;
+    border-radius: 2rem;
+    font-size: .88rem;
+    text-decoration: none;
+}
+.site-footer-actions a.is-support { background: var(--author-button-text); color: var(--author-accent); }
+.site-footer-actions a:is(:hover, :focus-visible) { text-decoration: underline; }
+.site-footer-bottom {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: .45rem 1.2rem;
-    margin-block: .65rem;
+    justify-content: space-between;
+    gap: .4rem 1.5rem;
+    margin-top: clamp(2rem, 5vw, 3.2rem);
+    padding-top: 1rem;
+    border-top: 1px solid rgba(var(--author-button-text-rgb), .28);
+    font-family: system-ui, sans-serif;
+    font-size: .75rem;
+    letter-spacing: .04em;
+}
+.site-footer-bottom p { margin: 0; }
+.site-footer :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (min-width: 48rem) {
+    .site-footer-main { grid-template-columns: minmax(15rem, 1.3fr) minmax(13rem, 1fr) minmax(15rem, 1.1fr); }
 }
 
 .author-book-availability { font-size: .8rem; font-weight: bold; letter-spacing: .04em; color: var(--author-accent); }
+
