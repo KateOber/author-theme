@@ -35,6 +35,15 @@ The optional **Deploy Author Theme** VS Code task can sync directly over SSH whe
 
 Open **Appearance → Customize → Author Theme Appearance**. Choose a neutral or warm base palette, override individual colors, enable a banner gradient, or optionally enable the original torn-paper panels. The default is neutral with a solid banner, including on existing installations until a palette is selected. Existing banner artwork is retained. Check text contrast after choosing custom colors.
 
+### Homepage typography and descriptions
+
+- **Appearance → Customize → Typography:** choose the homepage title (H1) and section/card headings (H2–H3) independently. Allura is the default for H1; Cormorant Garamond is the default for H2–H3. Changing these choices leaves the paragraph font and chapter reader unchanged.
+- **Appearance → Customize → Author About Page:** set the short bio for the homepage and the long bio for the About page.
+- **Appearance → Customize → Book Descriptions:** set the short and long descriptions for each public book. The homepage uses the short description of the featured book; the book page uses its long synopsis.
+
+The homepage displays the complete short text without a generated excerpt. If a short field is blank, it uses a manually written excerpt if one exists, or displays no summary. Blank long fields keep the existing About page or book editor content.
+
+
 ## Reading availability
 
 In the Book editor, choose **Reading Availability → Read online** (default) or **Preview only — buy elsewhere**. Set a retailer or checkout URL in **Ebook Shop**. Before switching to preview-only, mark the intended sample chapters in each chapter's **Public Preview** box. Other published chapters become private using WordPress visibility; they are not deleted. Switching back restores chapters automatically made private by the setting; drafts and independently private chapters are unchanged. Keep the book body as a synopsis and only put public samples in preview chapters. Clear any page/CDN cache after changing availability. Previously downloaded or cached copies cannot be recalled. Check retailer exclusivity and sample rules independently.

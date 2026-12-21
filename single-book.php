@@ -55,9 +55,13 @@
                 <div class="books-feature-copy" id="synopsis">
                     <?php if (!$locked) : ?>
                         <h2><?php the_title(); ?></h2>
-                        <?php if (has_excerpt()) : ?><p class="book-detail-pitch"><?php echo esc_html(wp_strip_all_tags(get_the_excerpt())); ?></p><?php endif; ?>
                     <?php endif; ?>
-                    <?php the_content(); ?>
+                    <?php $long_description = $locked ? '' : get_theme_mod('author_book_long_' . $book_id, ''); ?>
+                    <?php if (trim($long_description)) : ?>
+                        <?php echo author_theme_description_html($long_description); ?>
+                    <?php else : ?>
+                        <?php the_content(); ?>
+                    <?php endif; ?>
                     <?php if (!$locked && author_theme_book_availability_label($book_id)) : ?><p class="author-book-availability"><?php echo esc_html(author_theme_book_availability_label($book_id)); ?></p><?php endif; ?>
                     <?php if ($chapters || $checkout_url) : ?>
                         <div class="books-actions">

@@ -12,17 +12,6 @@ $hero_image = absint(get_theme_mod('author_home_hero_image', 0));
 $about_image = absint(get_theme_mod('author_home_about_image', 0));
 $site_name = get_bloginfo('name');
 $tagline = get_bloginfo('description');
-$links = [];
-foreach ([
-    'gallery' => __('Gallery', 'author-theme'),
-    'discussion' => __('Discussion Board', 'author-theme'),
-    'playlists' => __('Playlists', 'author-theme'),
-] as $key => $label) {
-    $page = author_theme_home_page($key);
-    if ($page) {
-        $links[$label] = get_permalink($page);
-    }
-}
 $updates = get_posts(['posts_per_page' => 3, 'has_password' => false]);
 $blog_page = (int) get_option('page_for_posts');
 ?>
@@ -57,29 +46,17 @@ $blog_page = (int) get_option('page_for_posts');
                 <div class="author-home-book-copy">
                     <p class="author-home-kicker"><?php esc_html_e('Featured Novel', 'author-theme'); ?></p>
                     <h2 id="author-home-book"><?php echo esc_html(get_the_title($featured)); ?></h2>
-                    <?php $summary = author_theme_home_summary($featured, 55); ?>
-                    <?php if ($summary) : ?><p><?php echo esc_html($summary); ?></p><?php endif; ?>
+                    <?php echo author_theme_description_html(author_theme_home_short_description($featured, 'book')); ?>
                     <div class="author-home-actions">
                         <a class="author-home-button" href="<?php echo esc_url($primary_url); ?>"><?php echo esc_html($external ? __('View Book / Preview', 'author-theme') : ($chapters ? __('Read the Novel', 'author-theme') : __('View Book', 'author-theme'))); ?> →</a>
-                        <?php if ($external && $purchase_url) : ?><a class="author-home-text-link" href="<?php echo esc_url($purchase_url); ?>"><?php esc_html_e('Buy the Book', 'author-theme'); ?></a><?php endif; ?>
-                        <?php if ($chapters) : ?><a class="author-home-text-link" href="<?php echo esc_url($book_url . '#chapters'); ?>"><?php echo esc_html($external ? __('Preview Chapters', 'author-theme') : __('Chapter List', 'author-theme')); ?></a><?php endif; ?>
+                        <?php if ($external && $purchase_url) : ?><a class="author-home-button author-home-button-secondary" href="<?php echo esc_url($purchase_url); ?>"><?php esc_html_e('Buy the Book', 'author-theme'); ?></a><?php endif; ?>
+                        <?php if ($primary_url !== $book_url) : ?><a class="author-home-button author-home-button-secondary" href="<?php echo esc_url($book_url); ?>"><?php esc_html_e('Explore the Book', 'author-theme'); ?></a><?php endif; ?>
                     </div>
                 </div>
                 <?php get_template_part('template-parts/home-recent-chapters', null, ['chapters' => $recent_chapters]); ?>
             </section>
         <?php elseif ($recent_chapters) : ?>
             <?php get_template_part('template-parts/home-recent-chapters', null, ['chapters' => $recent_chapters]); ?>
-        <?php endif; ?>
-
-        <?php if ($links) : ?>
-            <nav class="author-home-discover" aria-label="<?php esc_attr_e('Explore the site', 'author-theme'); ?>">
-                <?php foreach ($links as $label => $url) : ?>
-                    <a class="author-home-discover-card" href="<?php echo esc_url($url); ?>">
-                        <span><?php echo esc_html($label); ?></span>
-                        <span class="author-home-arrow" aria-hidden="true">→</span>
-                    </a>
-                <?php endforeach; ?>
-            </nav>
         <?php endif; ?>
 
         <?php if ($about) : ?>
@@ -92,8 +69,8 @@ $blog_page = (int) get_option('page_for_posts');
                 <div>
                     <p class="author-home-kicker"><?php esc_html_e('About the Author', 'author-theme'); ?></p>
                     <h2 id="author-home-about-title"><?php echo esc_html(get_the_title($about)); ?></h2>
-                    <p><?php echo esc_html(author_theme_home_summary($about, 65)); ?></p>
-                    <a class="author-home-text-link" href="<?php echo esc_url(get_permalink($about)); ?>"><?php esc_html_e('More About Me', 'author-theme'); ?> →</a>
+                    <?php echo author_theme_description_html(author_theme_home_short_description($about, 'author')); ?>
+                    <a class="author-home-button author-home-button-secondary" href="<?php echo esc_url(get_permalink($about)); ?>"><?php esc_html_e('Read More About the Author', 'author-theme'); ?></a>
                 </div>
             </section>
         <?php endif; ?>
@@ -101,21 +78,26 @@ $blog_page = (int) get_option('page_for_posts');
         <?php if ($updates) : ?>
             <section class="author-home-updates" aria-labelledby="author-home-updates-title">
                 <div class="author-home-section-heading">
-                    <h2 id="author-home-updates-title"><?php esc_html_e('Blog / Updates', 'author-theme'); ?></h2>
+                    <h2 id="author-home-updates-title"><?php esc_html_e('Blog & Updates', 'author-theme'); ?></h2>
                     <?php if ($blog_page && get_post_status($blog_page) === 'publish') : ?>
                         <a class="author-home-text-link" href="<?php echo esc_url(get_permalink($blog_page)); ?>"><?php esc_html_e('All Posts', 'author-theme'); ?> →</a>
                     <?php endif; ?>
                 </div>
                 <div class="author-home-posts">
                     <?php foreach ($updates as $update) : ?>
+                        <?php
+                        $thumbnail = get_the_post_thumbnail($update, 'medium', ['alt' => '']);
+                        $title = get_the_title($update) ?: __('Untitled post', 'author-theme');
+                        ?>
                         <article>
-                            <a class="author-home-post-card" href="<?php echo esc_url(get_permalink($update)); ?>" aria-labelledby="author-home-post-<?php echo esc_attr($update->ID); ?>">
-                                <?php echo get_the_post_thumbnail($update, 'large', ['class' => 'author-home-post-image']); ?>
+                            <a class="author-home-post-card<?php echo $thumbnail ? ' has-image' : ''; ?>" href="<?php echo esc_url(get_permalink($update)); ?>" aria-labelledby="author-home-post-<?php echo esc_attr($update->ID); ?>">
                                 <div class="author-home-post-copy">
                                     <time datetime="<?php echo esc_attr(get_the_date('c', $update)); ?>"><?php echo esc_html(get_the_date('', $update)); ?></time>
-                                    <h3 id="author-home-post-<?php echo esc_attr($update->ID); ?>"><?php echo esc_html(get_the_title($update)); ?></h3>
-                                    <p><?php echo esc_html(author_theme_home_summary($update, 24)); ?></p>
+                                    <h3 id="author-home-post-<?php echo esc_attr($update->ID); ?>"><?php echo esc_html($title); ?></h3>
                                 </div>
+                                <?php if ($thumbnail) : ?>
+                                    <div class="author-home-post-media"><?php echo $thumbnail; ?></div>
+                                <?php endif; ?>
                             </a>
                         </article>
                     <?php endforeach; ?>

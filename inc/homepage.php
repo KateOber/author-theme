@@ -27,18 +27,10 @@ add_action('customize_register', function ($customizer) {
         'type' => 'select', 'choices' => $choices,
     ]);
 
-    foreach ([
-        'about' => __('About', 'author-theme'),
-        'gallery' => __('Gallery', 'author-theme'),
-        'discussion' => __('Discussion Board', 'author-theme'),
-        'playlists' => __('Playlists', 'author-theme'),
-    ] as $key => $label) {
-        $setting = 'author_home_' . $key;
-        $customizer->add_setting($setting, ['sanitize_callback' => 'absint']);
-        $customizer->add_control($setting, [
-            'label' => $label, 'section' => $section, 'type' => 'dropdown-pages',
-        ]);
-    }
+    $customizer->add_setting('author_home_about', ['sanitize_callback' => 'absint']);
+    $customizer->add_control('author_home_about', [
+        'label' => __('About page', 'author-theme'), 'section' => $section, 'type' => 'dropdown-pages',
+    ]);
 
     foreach (['Wattpad', 'Instagram', 'Goodreads', 'Amazon'] as $network) {
         $setting = 'author_home_' . strtolower($network);
@@ -71,7 +63,6 @@ function author_theme_home_page($key) {
 function author_theme_home_summary($post, $words) {
     return wp_trim_words(wp_strip_all_tags(strip_shortcodes(get_the_excerpt($post))), $words);
 }
-
 
 /**
  * Most recently published readable chapters across the public catalogue.

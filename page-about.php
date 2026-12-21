@@ -30,7 +30,14 @@ while (have_posts()) :
                         <?php the_post_thumbnail('large', ['class' => 'author-about-photo']); ?>
                     </div>
                 <?php endif; ?>
-                <div class="author-about-bio"><?php the_content(); ?></div>
+                <div class="author-about-bio">
+                    <?php $long_bio = $locked ? '' : get_theme_mod('author_about_long_bio', ''); ?>
+                    <?php if (trim($long_bio)) : ?>
+                        <?php echo author_theme_description_html($long_bio); ?>
+                    <?php else : ?>
+                        <?php the_content(); ?>
+                    <?php endif; ?>
+                </div>
             </section>
 
             <?php if (!$locked && $interests) : ?>
