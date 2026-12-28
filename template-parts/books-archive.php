@@ -72,7 +72,10 @@ foreach ($books as $book) {
                     <h2 id="books-feature-title"><a href="<?php echo esc_url($book_url); ?>"><?php echo esc_html(get_the_title($featured)); ?></a></h2>
                     <?php $series = get_post_meta($featured->ID, 'series', true); ?>
                     <?php if ($series) : ?><p><?php echo esc_html($series); ?></p><?php endif; ?>
-                    <p><?php echo esc_html(author_theme_home_summary($featured, 70)); ?></p>
+                    <?php $description = author_theme_home_short_description($featured, 'book'); ?>
+                    <?php if ($description !== '') : ?>
+                        <div class="books-feature-description"><?php echo author_theme_description_html($description); ?></div>
+                    <?php endif; ?>
                     <div class="books-actions">
                         <a class="books-button books-button-primary" href="<?php echo esc_url($chapters ? get_permalink($chapters[0]) : $book_url); ?>"><?php echo esc_html($chapters ? ($external ? __('Read a Preview', 'author-theme') : __('Read Chapters', 'author-theme')) : __('View Book', 'author-theme')); ?> →</a>
                         <?php if ($external && $purchase_url) : ?><a class="books-button books-button-primary" href="<?php echo esc_url($purchase_url); ?>"><?php esc_html_e('Buy the Book', 'author-theme'); ?></a><?php endif; ?>
