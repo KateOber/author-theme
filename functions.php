@@ -13,6 +13,7 @@ require_once get_theme_file_path('inc/gallery.php');
 require_once get_theme_file_path('inc/shop.php');
 require_once get_theme_file_path('inc/chapter-discussion.php');
 require_once get_theme_file_path('inc/error-pages.php');
+require_once get_theme_file_path('inc/seo.php');
 
 add_action('after_setup_theme', function () {
     load_theme_textdomain('author-theme', get_template_directory() . '/languages');

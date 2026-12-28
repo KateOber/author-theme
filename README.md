@@ -44,6 +44,14 @@ Open **Appearance → Customize → Author Theme Appearance**. Choose a neutral 
 The homepage displays the complete short text without a generated excerpt. If a short field is blank, it uses a manually written excerpt if one exists, or displays no summary. Blank long fields keep the existing About page or book editor content.
 
 
+## Search and social metadata
+
+The theme generates search titles, meta descriptions and Open Graph/X sharing cards for the homepage, public books, public chapters, blog posts, pages and public story-world entries. It keeps WordPress canonical and robots handling intact. Chapter metadata uses the parent book and chapter title rather than chapter prose; hidden or password-protected content never generates custom metadata.
+
+- **Appearance → Customize → Search & Social (SEO):** override the homepage title and description, and choose the default social sharing image. These settings do not change the visible homepage text.
+- **Edit a book, chapter, post or page → Search & Social (SEO):** optional per-content title and description overrides. Empty values use the automatic metadata. Featured images (or the parent book cover for a chapter) supply social cards.
+- Search engines may choose their own result snippets. The theme's output is disabled when a supported dedicated SEO plugin is detected, or with the `author_theme_seo_enabled` filter.
+
 ## Reading availability
 
 In the Book editor, choose **Reading Availability → Read online** (default) or **Preview only — buy elsewhere**. Set a retailer or checkout URL in **Ebook Shop**. Before switching to preview-only, mark the intended sample chapters in each chapter's **Public Preview** box. Other published chapters become private using WordPress visibility; they are not deleted. Switching back restores chapters automatically made private by the setting; drafts and independently private chapters are unchanged. Keep the book body as a synopsis and only put public samples in preview chapters. Clear any page/CDN cache after changing availability. Previously downloaded or cached copies cannot be recalled. Check retailer exclusivity and sample rules independently.
