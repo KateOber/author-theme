@@ -284,8 +284,8 @@ add_action('add_meta_boxes', function ($type) {
         $description = get_post_meta($post->ID, '_author_seo_description', true);
         ?>
         <p class="description"><?php esc_html_e('Optional overrides. These affect search and sharing previews, not the visible title or text. Search engines may choose a different snippet.', 'author-theme'); ?></p>
-        <p><label for="author-seo-title"><strong><?php esc_html_e('Search title', 'author-theme'); ?></strong></label><br>
-            <input type="text" class="widefat" id="author-seo-title" name="author_seo_title" placeholder="<?php echo esc_attr($defaults['title']); ?>" value="<?php echo esc_attr($title); ?>"></p>
+        <p><label for="author-seo-title-input"><strong><?php esc_html_e('Search title', 'author-theme'); ?></strong></label><br>
+            <input type="text" class="widefat" id="author-seo-title-input" name="author_seo_title" placeholder="<?php echo esc_attr($defaults['title']); ?>" value="<?php echo esc_attr($title); ?>"></p>
         <p><label for="author-seo-description"><strong><?php esc_html_e('Meta description', 'author-theme'); ?></strong></label><br>
             <textarea class="widefat" rows="3" id="author-seo-description" name="author_seo_description" placeholder="<?php echo esc_attr($defaults['description']); ?>"><?php echo esc_textarea($description); ?></textarea></p>
         <p class="description"><?php esc_html_e('Social cards use the featured image (a chapter falls back to its book cover) or the default social image in the Customizer.', 'author-theme'); ?></p>
